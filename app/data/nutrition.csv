@@ -1,0 +1,199 @@
+food_key,food_name,food_group,diet,calories_per_100g,protein_per_100g,carbohydrates_per_100g,fat_per_100g,fibre_per_100g,serving_label,serving_grams,grams_per_cm2,recognised,source,source_ref
+almonds,Almonds,Snacks,veg,598.0,21.0,21.0,52.5,10.9,1 handful,28,1.2,0,USDA FNDDS 2021-2023,"Almonds, NFS"
+aloo_gobi,Aloo gobi,Indian mains,veg,106.2,1.9,6.0,8.1,3.0,1 bowl,175,3.0,1,Indian Nutrient Databank,ASC171 Potato cauliflower (Aloo gobhi)
+aloo_masala,Aloo masala (dry potato),Indian mains,veg,103.1,1.6,14.4,4.2,1.9,1 bowl,105,3.0,1,Indian Nutrient Databank,ASC178 Dry potato (Sookhe aloo)
+apple,Apple,Fruit & veg,veg,61.0,0.2,14.8,0.1,2.1,1 medium,200,3.2,1,USDA FNDDS 2021-2023,"Apple, raw"
+apple_pie,Apple pie,Desserts,egg,296.0,2.7,37.5,15.3,1.8,1 slice,155,2.3,1,USDA FNDDS 2021-2023,"Pie, apple"
+baby_back_ribs,Baby back ribs,Meat & seafood,non-veg,254.0,16.2,12.1,15.1,0.3,4 ribs,140,2.2,1,USDA FNDDS 2021-2023,"Pork, ribs"
+baklava,Baklava,Desserts,veg,440.0,6.6,37.5,29.3,2.5,1 piece,80,1.8,1,USDA FNDDS 2021-2023,Baklava
+banana,Banana,Fruit & veg,veg,97.0,0.7,22.7,0.3,1.7,1 medium,126,3.2,1,USDA FNDDS 2021-2023,"Banana, raw"
+beef_carpaccio,Beef carpaccio,Meat & seafood,non-veg,216.0,17.4,0.3,15.6,0.2,1 plate,110,1.2,1,USDA FNDDS 2021-2023,Steak tartare
+beef_tartare,Beef tartare,Meat & seafood,non-veg,216.0,17.4,0.3,15.6,0.2,1 portion,140,2.2,1,USDA FNDDS 2021-2023,Steak tartare
+beet_salad,Beet salad,Salads,veg,67.0,1.6,9.7,2.8,2.8,1 bowl,175,0.9,1,USDA FNDDS 2021-2023,"Beets, fresh, cooked, fat added"
+beignets,Beignets,Desserts,egg,417.0,5.5,53.7,20.2,1.9,2 pieces,90,1.5,1,USDA FNDDS 2021-2023,Beignet
+bhel_sev_puri,Bhel / sev puri,Indian snacks,veg,258.1,5.8,27.2,14.0,3.7,1 plate,150,1.5,1,"Indian Nutrient Databank, frying oil corrected",OSR114 Bhel puri
+bhindi_masala,Bhindi masala,Indian mains,veg,94.3,2.1,3.9,7.7,4.1,1 bowl,150,3.0,1,Indian Nutrient Databank,ASC184 Stuffed okra (Bharwa bhindi)
+bibimbap,Bibimbap,Rice dishes,non-veg,76.0,5.5,8.1,2.4,1.1,1 bowl,400,1.7,1,USDA FNDDS 2021-2023,"Bibimbap, Korean"
+biryani,Biryani,Rice dishes,non-veg,190.8,7.4,22.5,7.7,2.4,1 plate,300,1.7,1,Indian Nutrient Databank,ASC122 Mutton biryani/biriyani
+boiled_egg,Boiled egg,Breakfast,egg,143.0,12.4,1.0,10.0,0.0,1 egg,50,2.2,0,USDA FNDDS 2021-2023,"Egg, whole, boiled or poached"
+bread_pudding,Bread pudding,Desserts,egg,156.0,5.6,23.5,4.9,1.0,1 bowl,150,2.3,1,USDA FNDDS 2021-2023,"Pudding, bread"
+white_bread,"Bread, white",Breakfast,veg,267.0,9.4,49.2,3.6,2.3,2 slices,56,0.35,0,USDA FNDDS 2021-2023,"Bread, white"
+wheat_bread,"Bread, whole wheat",Breakfast,veg,254.0,12.3,43.1,3.5,6.0,2 slices,64,0.35,0,USDA FNDDS 2021-2023,"Bread, whole wheat"
+breakfast_burrito,Breakfast burrito,Sandwiches & wraps,egg,219.0,11.1,23.9,8.5,2.5,1 regular,220,2.6,1,USDA FNDDS 2021-2023,"Burrito, NFS"
+brown_rice,Brown rice (cooked),Rice dishes,veg,123.0,2.4,25.8,1.1,1.0,1 cup,196,1.7,0,USDA FNDDS 2021-2023,"Rice, brown, cooked, no added fat"
+bruschetta,Bruschetta,Snacks,veg,171.0,4.3,21.3,7.6,1.5,3 slices,130,1.5,1,USDA FNDDS 2021-2023,Bruschetta
+hamburger,Burger,Sandwiches & wraps,non-veg,288.0,17.5,20.7,14.4,0.7,1 burger,145,2.6,1,USDA FNDDS 2021-2023,"Hamburger, NFS"
+butter_chicken,Butter chicken / tikka masala,Indian mains,non-veg,137.0,10.9,3.7,8.7,1.3,1 bowl,220,3.0,1,Indian Nutrient Databank,ASC242 Butter chicken
+butter_naan,Butter naan,Indian breads,veg,311.0,11.1,50.2,7.3,5.2,1 naan,90,0.35,1,USDA FNDDS 2021-2023,"Bread, naan"
+caesar_salad,Caesar salad,Salads,non-veg,77.0,4.0,7.5,3.4,1.8,1 bowl,160,0.9,1,USDA FNDDS 2021-2023,"Caesar salad, with romaine, no dressing"
+cannoli,Cannoli,Desserts,egg,267.0,7.5,35.1,10.9,0.8,1 piece,85,1.8,1,USDA FNDDS 2021-2023,"Pastry, Italian, with cheese"
+caprese_salad,Caprese salad,Salads,veg,176.2,10.8,3.1,13.3,0.6,1 plate,180,0.9,1,Recipe calculation,"reference item 300 kcal/100 g 85 g; Tomatoes, raw 90 g; oil 5 g"
+carrot_cake,Carrot cake,Desserts,egg,374.0,2.5,51.8,17.5,1.1,1 slice,120,2.3,1,USDA FNDDS 2021-2023,"Cake or cupcake, carrot"
+carrot,"Carrot, raw",Fruit & veg,veg,44.0,0.9,9.7,0.2,2.9,1 medium,60,3.2,0,USDA FNDDS 2021-2023,"Carrots, raw"
+ceviche,Ceviche,Meat & seafood,non-veg,63.0,10.5,3.6,0.8,0.5,1 cup,250,3.0,1,USDA FNDDS 2021-2023,Ceviche
+chai,"Chai (milk tea, sugar)",Drinks,veg,50.1,1.6,7.6,1.6,0.0,1 cup,150,6.5,1,Recipe calculation,milk 75 g; water 70 g; sugar 8 g
+chana_masala,Chana masala (chole),Indian mains,veg,163.4,6.1,20.0,6.8,4.7,1 bowl,200,3.0,1,Indian Nutrient Databank,ASC162 Chickpeas curry (Safed channa curry)
+chapati,Chapati / roti,Indian breads,veg,299.0,7.8,46.1,9.2,9.7,1 medium,40,0.18,1,USDA FNDDS 2021-2023,"Bread, chappatti or roti"
+cheese_plate,Cheese plate,Snacks,veg,381.0,20.7,4.3,31.3,0.0,1 portion,85,1.2,1,USDA FNDDS 2021-2023,"Cheese, NFS"
+cheesecake,Cheesecake,Desserts,egg,399.0,5.3,34.8,26.5,0.5,1 slice,125,2.3,1,USDA FNDDS 2021-2023,"Cheesecake, plain"
+chicken_curry,Chicken curry,Indian mains,non-veg,129.2,11.8,3.4,7.6,1.4,1 bowl,240,3.0,1,Indian Nutrient Databank,ASC240 Chicken curry
+chicken_quesadilla,Chicken quesadilla,Sandwiches & wraps,non-veg,287.0,14.4,27.3,13.0,1.9,1 full,140,0.35,1,USDA FNDDS 2021-2023,"Quesadilla, chicken"
+chicken_tikka,Chicken tikka,Indian mains,non-veg,145.2,16.3,2.3,7.9,0.5,6 pieces,150,2.2,1,Indian Nutrient Databank,ASC241 Tandoori chicken
+chicken_wings,Chicken wings,Meat & seafood,non-veg,289.0,19.4,6.0,20.2,0.2,5 wings,200,2.2,1,USDA FNDDS 2021-2023,"Chicken wing, fried, coated, from raw"
+chocolate_cake,Chocolate cake,Desserts,egg,345.0,3.3,52.2,15.2,1.6,1 slice,110,2.3,1,USDA FNDDS 2021-2023,"Cake or cupcake, chocolate with chocolate icing, bakery"
+chocolate_mousse,Chocolate mousse,Desserts,egg,212.0,4.2,16.2,15.1,0.6,1 cup,120,3.5,1,USDA FNDDS 2021-2023,Mousse
+chole_bhature,Chole bhature,Indian mains,veg,268.7,6.4,28.2,14.6,4.2,1 plate,350,1.5,1,Recipe calculation,"reference item 163 kcal/100 g 200 g; Bread, puri 150 g"
+churros,Churros,Desserts,egg,419.0,6.0,48.9,22.2,2.6,3 pieces,90,1.5,1,USDA FNDDS 2021-2023,Churros
+clam_chowder,Clam chowder,Soups,non-veg,75.0,2.3,5.9,4.8,0.9,1 bowl,250,4.0,1,USDA FNDDS 2021-2023,"Soup, bisque"
+club_sandwich,Club sandwich,Sandwiches & wraps,non-veg,234.0,16.0,18.4,10.6,0.8,1 sandwich,180,2.6,1,USDA FNDDS 2021-2023,"Club sandwich or sub, restaurant"
+coconut_chutney,Coconut chutney,Sauces & sides,veg,265.9,3.6,8.3,25.0,6.7,2 tablespoons,40,1.6,1,Indian Nutrient Databank,ASC386 Coconut chutney (Nariyal ki chutney)
+coffee_milk,Coffee with milk,Drinks,veg,43.0,2.8,4.3,1.6,0.0,1 cup,240,6.5,0,USDA FNDDS 2021-2023,"Coffee, Latte"
+cola,Cola,Drinks,veg,42.0,0.0,10.4,0.2,0.0,1 can,330,6.5,0,USDA FNDDS 2021-2023,"Soft drink, cola"
+cookies,Cookies,Desserts,egg,492.0,5.1,65.4,24.7,2.0,3 cookies,45,1.8,0,USDA FNDDS 2021-2023,"Cookie, NFS"
+corn,Corn,Fruit & veg,veg,119.0,3.1,17.7,5.4,1.9,1 ear,108,3.2,1,USDA FNDDS 2021-2023,"Corn, cooked, from restaurant"
+crab_cakes,Crab cakes,Meat & seafood,non-veg,218.0,13.9,5.3,15.3,0.3,2 cakes,170,2.2,1,USDA FNDDS 2021-2023,"Shrimp, cake or patty"
+creme_brulee,Creme brulee,Desserts,egg,258.5,4.0,15.3,20.7,0.0,1 ramekin,120,3.5,1,Recipe calculation,"cream 100 g; milk 40 g; sugar 25 g; Egg omelet or scrambled egg, no added fat 30 g"
+croque_madame,Croque madame,Sandwiches & wraps,non-veg,271.1,13.0,17.1,16.8,0.7,1 sandwich,220,2.6,1,Recipe calculation,"Grilled cheese sandwich, NFS 130 g; reference item 145 kcal/100 g 40 g; Egg omelet or scrambled egg, NS as to fat 50 g"
+cucumber,Cucumber,Fruit & veg,veg,16.0,0.6,3.0,0.2,0.5,"1 cup, sliced",120,0.9,1,USDA FNDDS 2021-2023,"Cucumber, raw"
+cup_cakes,Cupcake,Desserts,egg,349.0,2.9,52.8,14.9,0.8,1 cupcake,90,1.8,1,USDA FNDDS 2021-2023,"Cake or cupcake, white with chocolate icing, bakery"
+curd_plain,Curd / plain yogurt,Sauces & sides,veg,78.0,3.8,5.6,4.5,0.0,1 bowl,150,3.0,0,USDA FNDDS 2021-2023,"Yogurt, whole milk, plain"
+dahi_vada,Dahi vada,Indian snacks,veg,262.9,8.1,15.0,18.9,2.6,2 pieces,180,3.0,1,"Indian Nutrient Databank, frying oil corrected",ASC279 Dahi vadas/Dahi bhalla
+dal_makhani,Dal makhani,Indian mains,veg,103.1,3.9,8.7,5.7,3.4,1 bowl,200,3.0,1,Indian Nutrient Databank,ASC160 Moti mahal dal (Urad rajmah mix dal)
+dal_tadka,Dal tadka / toor dal,Indian mains,veg,99.7,4.2,10.0,4.6,3.7,1 bowl,200,3.0,1,Indian Nutrient Databank,OSR142 Split bengal gram dal (Channa dal)
+deviled_eggs,Deviled eggs,Snacks,egg,198.0,11.5,1.1,15.9,0.0,3 halves,90,1.2,1,USDA FNDDS 2021-2023,"Egg, deviled"
+dhokla,Dhokla,Indian snacks,veg,207.1,7.7,24.1,9.4,3.6,4 pieces,160,1.5,1,Indian Nutrient Databank,BFP440 Instant dhokla
+donuts,Donut,Desserts,egg,426.0,5.5,49.5,22.9,1.8,1 donut,75,1.8,1,USDA FNDDS 2021-2023,"Doughnut, NFS"
+dum_aloo,Dum aloo,Indian mains,veg,205.2,2.2,10.6,17.1,2.2,1 bowl,200,3.0,1,"Indian Nutrient Databank, frying oil corrected",ASC214 Dum aloo
+edamame,Edamame,Snacks,veg,140.0,11.5,8.6,7.6,5.0,1 cup,160,1.2,1,USDA FNDDS 2021-2023,"Edamame, cooked"
+egg_curry,Egg curry,Indian mains,egg,117.5,5.4,4.0,8.8,2.1,1 bowl,200,3.0,1,Indian Nutrient Databank,BFP240 Egg curry (Anda curry)
+eggs_benedict,Eggs benedict,Breakfast,egg,288.0,13.8,8.5,22.1,0.6,1 piece,155,2.6,1,USDA FNDDS 2021-2023,"Egg, Benedict"
+escargots,Escargots,Meat & seafood,non-veg,158.0,20.0,2.5,6.9,0.0,6 snails,30,1.2,1,USDA FNDDS 2021-2023,Escargot
+falafel,Falafel,Snacks,veg,514.0,8.3,29.0,41.2,4.8,5 pieces,85,1.5,1,USDA FNDDS 2021-2023,Falafel
+filet_mignon,Filet mignon,Meat & seafood,non-veg,196.0,30.5,0.0,8.2,0.0,1 steak,160,2.2,1,USDA FNDDS 2021-2023,"Beef, steak, tenderloin"
+fish_and_chips,Fish and chips,Meat & seafood,non-veg,248.5,9.7,17.1,15.8,1.1,1 plate,300,1.2,1,Recipe calculation,"Fish, NS as to type, fried 160 g; Potato, french fries, NFS 140 g"
+fish_curry,Fish curry,Indian mains,non-veg,111.1,8.8,3.8,6.7,1.9,1 bowl,240,3.0,1,Indian Nutrient Databank,ASC246 Fish curry (Machli curry)
+fish_fry,Fish fry,Meat & seafood,non-veg,269.0,16.1,11.7,17.2,0.5,1 piece,135,2.2,1,USDA FNDDS 2021-2023,"Fish, NS as to type, fried"
+foie_gras,Foie gras,Meat & seafood,non-veg,201.0,13.4,6.5,13.1,0.0,1 portion,60,2.2,1,USDA FNDDS 2021-2023,"Liver, paste or pate"
+french_fries,French fries,Snacks,veg,225.0,2.5,23.2,14.1,1.8,1 medium serving,115,1.2,1,USDA FNDDS 2021-2023,"Potato, french fries, NFS"
+french_onion_soup,French onion soup,Soups,veg,108.0,5.5,11.8,4.5,1.1,1 bowl,245,4.0,1,USDA FNDDS 2021-2023,"Soup, French onion"
+french_toast,French toast,Breakfast,egg,273.0,10.4,32.3,11.4,1.2,2 slices,130,0.35,1,USDA FNDDS 2021-2023,"French toast, plain"
+fried_calamari,Fried calamari,Meat & seafood,non-veg,234.0,13.8,14.1,13.2,0.5,1 cup,135,1.2,1,USDA FNDDS 2021-2023,"Calamari, fried"
+fried_rice,Fried rice,Rice dishes,veg,174.0,3.8,32.5,3.2,1.1,1 plate,250,1.7,1,USDA FNDDS 2021-2023,"Rice, fried, NFS"
+frozen_yogurt,Frozen yogurt,Desserts,veg,127.0,3.0,21.6,3.6,0.0,1 cup,160,3.5,1,USDA FNDDS 2021-2023,"Frozen yogurt, NFS"
+gajar_halwa,Gajar ka halwa,Indian sweets,veg,172.6,3.1,18.5,9.7,2.7,1 bowl,150,3.0,1,Indian Nutrient Databank,ASC295 Carrot halwa (Gajar ka halwa)
+garlic_bread,Garlic bread,Snacks,veg,349.0,8.3,41.6,16.6,2.5,2 slices,80,0.35,1,USDA FNDDS 2021-2023,"Garlic bread, NFS"
+ghevar,Ghevar,Indian sweets,veg,423.1,3.3,61.3,18.9,0.8,1 piece,100,1.8,1,Recipe calculation,maida 100 g; ghee 60 g; sugar 120 g; water 40 g
+gnocchi,Gnocchi,Pasta & noodles,egg,135.0,2.4,17.2,6.3,1.0,1 plate,190,1.9,1,USDA FNDDS 2021-2023,"Gnocchi, potato"
+gobi_manchurian,Gobi manchurian,Indian snacks,veg,221.3,1.9,14.7,17.2,2.5,1 plate,180,1.5,1,"Indian Nutrient Databank, frying oil corrected",OSR111 Veg manchurian
+grapes,Grapes,Fruit & veg,veg,83.0,0.9,19.4,0.2,0.9,1 cup,150,1.2,1,USDA FNDDS 2021-2023,"Grapes, raw"
+greek_salad,Greek salad,Salads,veg,48.0,2.8,4.3,2.3,1.5,1 bowl,200,0.9,1,USDA FNDDS 2021-2023,"Greek Salad, no dressing"
+green_chutney,Green chutney,Sauces & sides,veg,79.4,5.4,10.0,1.6,5.8,2 tablespoons,35,1.6,1,Indian Nutrient Databank,OSR098 Green chutney
+grilled_cheese_sandwich,Grilled cheese sandwich,Sandwiches & wraps,veg,343.0,11.0,28.1,20.8,1.2,1 sandwich,116,2.6,1,USDA FNDDS 2021-2023,"Grilled cheese sandwich, NFS"
+grilled_chicken,Grilled chicken breast,Meat & seafood,non-veg,178.0,24.3,7.3,4.9,0.2,1 breast,120,2.2,0,USDA FNDDS 2021-2023,"Chicken breast, grilled with sauce, skin not eaten"
+grilled_salmon,Grilled salmon,Meat & seafood,non-veg,259.0,25.9,0.0,16.5,0.0,1 fillet,140,2.2,1,USDA FNDDS 2021-2023,"Fish, salmon, grilled"
+guacamole,Guacamole,Sauces & sides,veg,155.0,1.9,8.4,14.2,6.5,4 tablespoons,60,1.6,1,USDA FNDDS 2021-2023,"Guacamole, NFS"
+guava,Guava,Fruit & veg,veg,68.0,2.5,14.3,0.9,5.4,1 fruit,90,3.2,0,USDA FNDDS 2021-2023,"Guava, raw"
+gulab_jamun,Gulab jamun,Indian sweets,veg,368.1,3.5,45.0,19.3,0.1,2 pieces,100,1.8,1,"Indian Nutrient Databank, frying oil corrected",ASC348 Gulab Jamun with khoya
+gyoza,Gyoza,Snacks,non-veg,192.0,8.8,14.1,11.1,1.5,6 pieces,120,1.5,1,USDA FNDDS 2021-2023,"Wonton, dumpling or pot sticker, fried"
+hot_and_sour_soup,Hot and sour soup,Soups,non-veg,39.0,2.6,4.3,1.2,0.5,1 bowl,245,4.0,1,USDA FNDDS 2021-2023,"Soup, hot and sour"
+hot_dog,Hot dog,Sandwiches & wraps,non-veg,296.0,10.8,23.7,17.4,0.8,1 hot dog,102,2.6,1,USDA FNDDS 2021-2023,"Hot dog sandwich, NFS, on white bun"
+huevos_rancheros,Huevos rancheros,Breakfast,egg,121.0,6.7,8.8,6.7,1.7,1 plate,236,3.0,1,USDA FNDDS 2021-2023,Huevos rancheros
+hummus,Hummus,Sauces & sides,veg,243.0,7.3,14.9,17.1,5.4,4 tablespoons,60,1.6,1,USDA FNDDS 2021-2023,"Hummus, plain"
+ice_cream,Ice cream,Desserts,veg,221.0,3.6,26.4,11.3,0.8,1 scoop,120,3.5,1,USDA FNDDS 2021-2023,"Ice cream, NFS"
+idli,Idli,Indian breakfast,veg,128.0,6.4,25.0,0.3,5.8,2 pieces,76,1.5,1,USDA FNDDS 2021-2023,Idli
+instant_noodles,Instant noodles (Maggi style),Pasta & noodles,veg,119.3,2.5,16.1,4.9,0.8,1 bowl,270,1.9,1,Recipe calculation,water 200 g; reference item 460 kcal/100 g 70 g
+jalebi,Jalebi,Indian sweets,veg,355.0,2.7,65.7,9.6,0.7,3 pieces,90,1.5,1,Recipe calculation,maida 100 g; water 70 g; oil 35 g; sugar 170 g
+kachori,Kachori,Indian snacks,veg,278.6,6.3,26.0,16.6,4.0,2 pieces,100,1.5,1,"Indian Nutrient Databank, frying oil corrected",BFP118 Peas kachori (Matar kachori)
+kadai_paneer,Kadai paneer,Indian mains,veg,176.5,7.8,8.4,12.4,1.4,1 bowl,200,3.0,1,Indian Nutrient Databank,ASC195 Paneer curry
+kathi_roll,Kathi roll,Sandwiches & wraps,veg,285.9,6.9,20.1,19.6,2.4,1 roll,180,2.6,1,Indian Nutrient Databank,ASC149 Paneer kaathi roll
+kebab,Kebab,Indian mains,non-veg,133.9,11.3,3.1,8.4,1.9,3 kebabs,135,2.2,1,Indian Nutrient Databank,BFP199 Mutton seekh kebab
+kheer,Kheer,Indian sweets,veg,144.0,3.6,25.1,3.1,0.3,1 bowl,150,3.0,1,USDA FNDDS 2021-2023,"Firni, Indian pudding"
+khichdi,Khichdi,Rice dishes,veg,93.4,3.0,15.6,1.9,2.0,1 bowl,250,3.0,1,Indian Nutrient Databank,BFP576 Poshtik khichdi/khichri
+kulfi,Kulfi,Indian sweets,veg,253.8,6.8,30.0,12.4,0.0,1 kulfi,80,1.8,1,Recipe calculation,milk 250 g; sugar 25 g; cream 20 g; cooked down to 125 g
+laddu,Laddu,Indian sweets,veg,476.9,8.9,62.6,22.8,4.4,2 pieces,70,1.8,1,Indian Nutrient Databank,ASC343 Gram flour ladoo (Besan ladoo)
+lasagna,Lasagna,Pasta & noodles,non-veg,185.0,10.8,11.4,10.7,1.5,1 piece,230,2.3,1,USDA FNDDS 2021-2023,"Lasagna with meat, from restaurant"
+lassi,Lassi (sweet),Drinks,veg,72.9,2.3,11.5,2.2,0.0,1 glass,250,6.5,1,Recipe calculation,curd 160 g; water 60 g; sugar 20 g
+lobster_bisque,Lobster bisque,Soups,non-veg,75.0,2.3,5.9,4.8,0.9,1 bowl,255,4.0,1,USDA FNDDS 2021-2023,"Soup, bisque"
+lobster_roll_sandwich,Lobster roll,Sandwiches & wraps,non-veg,215.2,10.0,18.2,11.2,1.1,1 roll,170,2.6,1,Recipe calculation,"Roll, white, hot dog bun 60 g; Lobster salad 110 g"
+macaroni_and_cheese,Macaroni and cheese,Pasta & noodles,veg,223.0,8.7,23.1,10.5,1.2,1 cup,230,1.9,1,USDA FNDDS 2021-2023,Macaroni or noodles with cheese
+macarons,Macarons,Desserts,egg,460.0,3.0,61.2,22.6,5.1,3 pieces,60,1.8,1,USDA FNDDS 2021-2023,"Cookie, macaroon"
+mango,Mango,Fruit & veg,veg,60.0,0.8,15.0,0.4,1.6,"1 cup, sliced",165,3.2,1,USDA FNDDS 2021-2023,"Mango, raw"
+masala_dosa,Masala dosa,Indian breakfast,veg,164.6,3.3,19.6,7.8,2.5,1 dosa,210,0.22,1,Indian Nutrient Databank,ASC146 Masala dosa
+medu_vada,Medu vada,Indian breakfast,veg,266.0,12.8,33.2,9.7,5.8,2 pieces,100,1.5,1,USDA FNDDS 2021-2023,Vada
+chocolate,Milk chocolate,Desserts,veg,535.0,7.7,59.4,29.7,3.4,1 small bar,40,1.8,0,USDA FNDDS 2021-2023,Chocolate candy
+milk_whole,"Milk, whole",Drinks,veg,61.0,3.3,4.6,3.2,0.0,1 glass,244,6.5,0,USDA FNDDS 2021-2023,"Milk, whole"
+misal_pav,Misal pav,Indian snacks,veg,177.5,6.7,24.8,5.6,6.0,1 plate,300,3.0,1,Recipe calculation,bun 90 g; reference item 140 kcal/100 g 190 g; Pakora 20 g
+miso_soup,Miso soup,Soups,veg,24.0,2.2,2.3,0.8,0.6,1 bowl,245,4.0,1,USDA FNDDS 2021-2023,"Soup, miso or tofu"
+modak,Modak (steamed),Indian sweets,veg,263.2,2.4,44.5,9.0,2.9,2 pieces,80,1.8,1,Recipe calculation,rice flour 100 g; water 110 g; coconut 100 g; jaggery 80 g
+dumplings,Momos / dumplings,Snacks,veg,113.0,6.9,11.1,4.6,1.2,6 pieces,150,1.5,1,USDA FNDDS 2021-2023,"Wonton, dumpling or pot sticker, steamed"
+mussels,Mussels,Meat & seafood,non-veg,109.0,15.1,4.7,2.8,0.0,12 mussels,180,1.2,1,USDA FNDDS 2021-2023,Mussels
+mutton_curry,Mutton curry,Indian mains,non-veg,139.6,9.6,4.9,9.0,2.1,1 bowl,240,3.0,1,Indian Nutrient Databank,ASC227 Roghan josh
+mysore_pak,Mysore pak,Indian sweets,veg,547.6,4.6,51.6,37.0,2.2,2 pieces,60,1.8,1,Recipe calculation,besan 100 g; sugar 200 g; ghee 180 g; water 20 g
+nachos,Nachos,Snacks,veg,265.0,7.6,23.9,15.8,1.7,1 plate,250,1.2,1,USDA FNDDS 2021-2023,"Nachos, NFS"
+oatmeal,"Oatmeal, cooked",Breakfast,veg,76.0,2.2,11.2,2.6,1.7,1 bowl,240,3.0,0,USDA FNDDS 2021-2023,"Oatmeal, NFS"
+omelette,Omelette,Breakfast,egg,185.0,11.6,0.9,15.0,0.0,2-egg omelette,110,0.35,1,USDA FNDDS 2021-2023,"Egg omelet or scrambled egg, NS as to fat type"
+onion_rings,Onion rings,Snacks,veg,352.0,4.2,39.9,19.8,2.6,1 serving,120,1.2,1,USDA FNDDS 2021-2023,Fried onion rings
+orange,Orange,Fruit & veg,veg,50.0,0.9,11.8,0.1,2.2,1 medium,154,3.2,1,USDA FNDDS 2021-2023,"Orange, raw"
+orange_juice,Orange juice,Drinks,veg,47.0,0.8,10.2,0.3,0.3,1 glass,248,6.5,0,USDA FNDDS 2021-2023,"Orange juice, 100%, NFS"
+oysters,Oysters,Meat & seafood,non-veg,51.0,5.7,2.7,1.7,0.0,6 oysters,90,1.2,1,USDA FNDDS 2021-2023,"Oysters, raw"
+pad_thai,Pad thai,Pasta & noodles,non-veg,154.0,8.1,14.4,7.5,1.2,1 plate,300,1.9,1,USDA FNDDS 2021-2023,"Pad Thai, NFS"
+paella,Paella,Rice dishes,non-veg,169.0,9.5,15.8,7.2,0.6,1 plate,300,1.7,1,USDA FNDDS 2021-2023,"Paella, NFS"
+pakode,Pakora / pakode,Indian snacks,veg,125.0,4.9,16.2,4.8,3.2,6 pieces,72,1.5,1,USDA FNDDS 2021-2023,Pakora
+palak_paneer,Palak paneer,Indian mains,veg,101.0,5.4,4.3,7.0,0.9,1 bowl,200,3.0,1,USDA FNDDS 2021-2023,Palak Paneer
+pancakes,Pancakes,Breakfast,egg,282.0,7.4,35.3,12.1,2.1,3 medium,150,2.3,1,USDA FNDDS 2021-2023,"Pancakes, NFS"
+paneer,Paneer,Sauces & sides,veg,299.0,15.9,22.5,15.5,0.0,1 portion,60,1.2,0,USDA FNDDS 2021-2023,"Cheese, paneer"
+paneer_butter_masala,Paneer butter masala / shahi paneer,Indian mains,veg,156.5,5.1,6.6,12.3,1.4,1 bowl,200,3.0,1,Indian Nutrient Databank,ASC221 Shahi paneer
+pani_puri,Pani puri,Indian snacks,veg,143.4,2.4,15.3,8.0,1.6,6 pieces,150,1.5,1,Recipe calculation,"Bread, puri 40 g; reference item 103 kcal/100 g 50 g; water 60 g"
+panna_cotta,Panna cotta,Desserts,non-veg,222.2,3.4,14.3,17.3,0.0,1 portion,120,3.5,1,Recipe calculation,cream 100 g; milk 100 g; sugar 25 g; gelatine 2 g
+papaya,Papaya,Fruit & veg,veg,43.0,0.5,10.8,0.3,1.7,1 cup,145,3.2,0,USDA FNDDS 2021-2023,"Papaya, raw"
+paratha,Paratha,Indian breads,veg,326.0,6.4,45.4,13.2,9.6,1 paratha,70,0.35,1,USDA FNDDS 2021-2023,"Bread, paratha"
+pav_bhaji,Pav bhaji,Indian snacks,veg,153.4,4.9,24.4,4.1,2.1,1 plate,300,3.0,1,Recipe calculation,bun 100 g; reference item 96 kcal/100 g 200 g
+peanuts,"Peanuts, roasted",Snacks,veg,587.0,24.4,21.3,49.7,8.4,1 handful,28,1.2,0,USDA FNDDS 2021-2023,"Peanuts, NFS"
+peking_duck,Peking duck,Meat & seafood,non-veg,154.0,5.3,6.5,11.8,0.3,1 portion,140,2.2,1,USDA FNDDS 2021-2023,"Duck, Peking"
+pho,Pho,Soups,non-veg,77.0,5.8,5.6,3.3,0.4,1 large bowl,490,4.0,1,USDA FNDDS 2021-2023,"Soup, pho, with meat"
+pineapple,Pineapple,Fruit & veg,veg,60.0,0.5,14.1,0.2,0.9,"1 cup, chunks",165,1.2,1,USDA FNDDS 2021-2023,"Pineapple, raw"
+pizza,Pizza,Pizza,veg,266.0,11.4,33.3,9.7,2.3,2 slices,215,0.75,1,USDA FNDDS 2021-2023,"Pizza, cheese, from restaurant or fast food, medium crust"
+plain_dosa,Plain dosa,Indian breakfast,veg,210.0,5.7,37.0,4.0,1.8,1 medium,80,0.22,0,USDA FNDDS 2021-2023,"Dosa, plain"
+poha,Poha,Indian breakfast,veg,180.5,4.9,21.5,8.1,3.8,1 plate,150,1.7,1,Indian Nutrient Databank,BFP045 Vegetable poha
+pomegranate,Pomegranate,Fruit & veg,veg,83.0,1.7,18.7,1.2,4.0,"1 cup, seeds",175,1.2,1,USDA FNDDS 2021-2023,"Pomegranate, raw"
+pork_chop,Pork chop,Meat & seafood,non-veg,183.0,27.5,0.0,7.5,0.0,1 chop,150,2.2,1,USDA FNDDS 2021-2023,"Pork, chop, NS as to fat eaten"
+potato_chips,Potato chips,Snacks,veg,532.0,6.4,53.8,34.0,3.1,1 packet,28,1.2,0,USDA FNDDS 2021-2023,"Potato chips, NFS"
+poutine,Poutine,Snacks,veg,211.4,4.7,17.2,14.1,1.3,1 plate,300,1.2,1,Recipe calculation,"Potato, french fries, NFS 200 g; Cheese, NFS 40 g; reference item 53 kcal/100 g 60 g"
+prime_rib,Prime rib,Meat & seafood,non-veg,289.0,23.5,0.0,21.6,0.0,1 slice,240,2.2,1,USDA FNDDS 2021-2023,"Beef, steak, ribeye, lean and fat eaten"
+pulled_pork_sandwich,Pulled pork sandwich,Sandwiches & wraps,non-veg,243.0,15.0,24.9,8.8,0.8,1 sandwich,180,2.6,1,USDA FNDDS 2021-2023,"Barbecue pork sandwich, on white bun"
+puri,Puri,Indian breads,veg,409.0,6.8,39.2,24.9,3.5,2 puri,72,0.18,0,USDA FNDDS 2021-2023,"Bread, puri"
+puri_bhaji,Puri bhaji,Indian breakfast,veg,224.7,3.8,22.6,13.1,2.9,1 plate,260,1.5,1,Recipe calculation,"Bread, puri 110 g; reference item 89 kcal/100 g 150 g"
+raita,Raita,Sauces & sides,veg,71.6,4.9,7.9,2.4,0.6,1 bowl,150,3.0,1,Indian Nutrient Databank,OSR090 Onion raita (Pyaaz ka raita)
+rajma,Rajma,Indian mains,veg,143.7,6.0,16.4,5.8,5.8,1 bowl,200,3.0,1,Indian Nutrient Databank,ASC165 Kidney bean curry (Rajmah curry)
+ramen,Ramen,Pasta & noodles,non-veg,127.0,7.1,13.9,4.6,0.9,1 bowl,490,4.0,1,USDA FNDDS 2021-2023,"Ramen bowl, NFS"
+ras_malai,Ras malai,Indian sweets,veg,135.5,1.6,29.2,2.1,0.1,2 pieces,120,3.0,1,Indian Nutrient Databank,BFP393 Rasmalai
+rasgulla,Rasgulla,Indian sweets,veg,118.6,1.4,25.8,1.7,0.0,2 pieces,100,1.8,1,Indian Nutrient Databank,BFP392 Rasgulla
+ravioli,Ravioli,Pasta & noodles,egg,98.0,4.0,15.2,2.3,1.2,1 plate,250,1.9,1,USDA FNDDS 2021-2023,"Ravioli, cheese-filled, with tomato sauce"
+red_velvet_cake,Red velvet cake,Desserts,egg,355.0,2.8,54.4,14.6,1.2,1 slice,120,2.3,1,USDA FNDDS 2021-2023,"Cake or cupcake, red velvet"
+risotto,Risotto,Rice dishes,veg,166.0,5.2,20.0,7.0,0.3,1 plate,250,1.7,1,USDA FNDDS 2021-2023,"Rice, white, with cheese and/or cream based sauce, fat added"
+sabudana_khichdi,Sabudana khichdi,Indian breakfast,veg,187.2,2.7,22.4,10.1,1.8,1 bowl,200,1.7,1,Indian Nutrient Databank,OSR099 Sago khitchdi/khichri (Sabudana khitchdi/khichri)
+sambar,Sambar,Indian mains,veg,96.9,3.4,10.6,4.4,3.5,1 bowl,200,3.0,0,Indian Nutrient Databank,ASC167 Sambar
+samosa,Samosa,Indian snacks,veg,310.0,5.1,33.2,17.5,1.8,1 large,100,1.5,1,USDA FNDDS 2021-2023,Samosa
+sashimi,Sashimi,Meat & seafood,non-veg,135.0,22.0,0.0,4.8,0.0,6 slices,120,1.2,1,Recipe calculation,reference item 135 kcal/100 g 120 g
+scallops,Scallops,Meat & seafood,non-veg,126.0,15.0,4.0,5.1,0.0,6 scallops,90,1.2,1,USDA FNDDS 2021-2023,"Scallops, baked or broiled"
+seaweed_salad,Seaweed salad,Salads,veg,63.0,3.4,7.7,3.1,0.7,1 cup,105,0.9,1,USDA FNDDS 2021-2023,"Seaweed, cooked, fat added"
+sheera,Sheera / suji halwa,Indian sweets,veg,225.6,2.2,24.7,13.4,1.9,1 bowl,120,3.0,1,Indian Nutrient Databank,ASC293 Semolina halwa (Suji ka halwa)
+shrimp_and_grits,Shrimp and grits,Meat & seafood,non-veg,131.2,7.3,9.0,7.1,0.5,1 bowl,300,3.0,1,Recipe calculation,"Shrimp, NFS 100 g; Grits, NFS 170 g; Cheese, NFS 20 g; oil 5 g"
+spaghetti_bolognese,Spaghetti bolognese,Pasta & noodles,non-veg,125.0,5.9,19.1,2.6,1.6,1 plate,300,1.9,1,USDA FNDDS 2021-2023,"Pasta with tomato-based sauce and meat, home recipe"
+spaghetti_carbonara,Spaghetti carbonara,Pasta & noodles,non-veg,213.0,5.7,15.4,14.1,0.9,1 plate,300,1.9,1,USDA FNDDS 2021-2023,"Pasta with cream sauce and meat, restaurant"
+spring_rolls,Spring rolls,Snacks,veg,270.0,5.6,30.0,14.1,2.3,2 rolls,128,1.5,1,USDA FNDDS 2021-2023,"Egg roll, meatless"
+steak,Steak,Meat & seafood,non-veg,229.0,27.0,0.0,12.9,0.0,1 steak,200,2.2,1,USDA FNDDS 2021-2023,"Beef, steak, NFS"
+strawberry_shortcake,Strawberry shortcake,Desserts,egg,186.5,2.9,22.2,9.8,1.2,1 piece,160,2.3,1,Recipe calculation,reference item 290 kcal/100 g 60 g; reference item 32 kcal/100 g 70 g; cream 30 g
+sushi,Sushi,Meat & seafood,non-veg,94.0,2.9,18.4,0.7,1.0,8 pieces,240,1.2,1,USDA FNDDS 2021-2023,"Sushi, NFS"
+tacos,Tacos,Sandwiches & wraps,non-veg,246.0,15.3,15.6,13.6,2.2,2 tacos,210,1.5,1,USDA FNDDS 2021-2023,"Taco, NFS"
+takoyaki,Takoyaki,Snacks,non-veg,226.0,13.2,13.4,13.0,0.5,6 pieces,150,1.5,1,USDA FNDDS 2021-2023,Octopus
+tiramisu,Tiramisu,Desserts,egg,353.0,5.7,29.4,23.9,0.6,1 piece,145,2.3,1,USDA FNDDS 2021-2023,Tiramisu
+tomato,"Tomato, raw",Fruit & veg,veg,20.0,0.8,4.0,0.3,1.2,1 medium,120,3.2,0,USDA FNDDS 2021-2023,"Tomatoes, raw"
+tuna_tartare,Tuna tartare,Meat & seafood,non-veg,135.4,19.8,1.4,5.2,1.1,1 portion,120,2.2,1,Recipe calculation,"reference item 109 kcal/100 g 100 g; Guacamole, NFS 20 g; oil 3 g"
+upma,Upma,Indian breakfast,veg,147.9,3.3,16.3,7.5,3.2,1 bowl,180,1.7,1,Indian Nutrient Databank,BFP039 Semolina upma (Suji/Rava upma)
+uttapam,Uttapam,Indian breakfast,veg,255.9,6.2,36.3,9.0,4.4,1 uttapam,100,0.35,1,Indian Nutrient Databank,BFP152 Uttapam
+vada_pav,Vada pav,Indian snacks,veg,252.1,10.6,38.8,6.3,4.2,1 piece,130,2.6,1,Recipe calculation,bun 60 g; Vada 60 g; reference item 79 kcal/100 g 10 g
+veg_pulao,Vegetable pulao,Rice dishes,veg,113.0,2.7,17.5,3.3,2.7,1 plate,250,1.7,1,Indian Nutrient Databank,ASC115 Mixed vegetable pulao
+waffles,Waffles,Breakfast,egg,309.0,7.4,48.4,9.5,2.6,2 waffles,150,0.35,1,USDA FNDDS 2021-2023,"Waffle, NFS"
+watermelon,Watermelon,Fruit & veg,veg,30.0,0.6,7.5,0.1,0.4,"1 cup, diced",150,3.2,1,USDA FNDDS 2021-2023,"Watermelon, raw"
+white_rice,White rice (cooked),Rice dishes,veg,129.0,2.7,28.0,0.3,0.4,1 cup,158,1.7,1,USDA FNDDS 2021-2023,"Rice, white, cooked, no added fat"

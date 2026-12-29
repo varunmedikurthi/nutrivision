@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block title %}Analyse a meal | NutriVision{% endblock %}
+{% block main %}
+<div class="head"><h1>Analyse a meal</h1><button class="btn line tight" id="again" hidden>Start with another photo</button></div>
+<input type="file" id="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="sr" tabindex="-1" aria-label="Photo file">
+<section id="start">
+  <div class="drop" id="drop">
+    <h2>Drop a photo of your meal here</h2>
+    <p class="muted">JPG or PNG, up to 10 MB</p>
+    <div class="row" style="justify-content:center"><button class="btn" id="choose">Choose a photo</button><button class="btn line" id="camera">Use camera</button></div>
+    <button class="link" id="manual">Add foods without a photo</button>
+  </div>
+</section>
+<section id="cam" hidden class="stack" style="max-width:680px;margin:0 auto">
+  <div class="stage"><video id="video" autoplay playsinline muted></video></div>
+  <div class="row"><button class="btn" id="shoot">Take photo</button><button class="btn line" id="camstop">Cancel</button></div>
+</section>
+<section id="work" hidden class="work">
+  <div class="stack" style="gap:16px" id="photo-side">
+    <div class="stage" id="stage"><img id="photo" alt="Your meal photo"><img id="heat" class="heat" alt="" hidden><svg class="over" id="over" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg><div id="tags"></div><div class="busy" id="busy" hidden><div class="spin"></div><span role="status">Looking for foods</span></div></div>
+    <div id="preview-actions" class="row"><button class="btn" id="go">Analyse photo</button><button class="btn line" id="other">Choose another</button></div>
+    <div id="tools" hidden class="stack" style="gap:12px">
+      <div class="row"><button class="btn line tight" id="t-box" aria-pressed="false">Box a missed food</button><button class="btn line tight" id="t-line" aria-pressed="false">Set the scale</button><button class="btn line tight" id="t-heat" aria-pressed="false">Show what the model looked at</button></div>
+      <p class="note" id="hint" hidden></p>
+      <form id="scale" hidden class="row"><div class="field" style="flex:1 1 190px"><label for="ref">What did you mark?</label><select id="ref"><option value="27">Dinner plate, 27 cm across</option><option value="30">Thali, 30 cm across</option><option value="19">Quarter plate, 19 cm across</option><option value="10">Katori, 10 cm across</option><option value="15">Tablespoon, 15 cm long</option><option value="8.56">Bank card, 8.56 cm long</option><option value="2.7">₹10 coin, 2.7 cm across</option><option value="">Something else</option></select></div>
+        <div class="field" style="flex:0 1 120px"><label for="cm">Length in cm</label><input id="cm" type="number" min="1" max="100" step="0.01" value="27"></div><button class="btn tight" style="align-self:end">Estimate weights</button></form>
+    </div>
+  </div>
+  <div id="results" hidden>
+    <p class="note" id="verdict" role="status" style="margin-bottom:20px"></p>
+    <div class="panel"><div id="items"></div><button class="link" id="add" style="margin-top:12px">Add another food</button></div>
+    <div class="sum" id="sum"></div>
+    <form class="save" id="save"><div class="field"><label for="type">Meal</label><select id="type"><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="snack">Snack</option><option value="dinner">Dinner</option></select></div>
+      <div class="field"><label for="date">Date</label><input type="date" id="date" required></div><button class="btn" id="savebtn">Save meal</button></form>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/analyse.js') }}"></script>{% endblock %}

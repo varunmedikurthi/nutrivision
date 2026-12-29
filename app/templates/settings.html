@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Settings | NutriVision{% endblock %}
+{% block main %}
+<div class="head"><div><h1>Settings</h1><p class="muted">{{ g.user.email }}</p></div><button class="btn line tight" id="logout">Log out</button></div>
+<form class="panel stack" id="goals" style="max-width:640px" novalidate>
+  <div class="field"><label for="name">Name</label><input id="name" value="{{ g.user.name }}" maxlength="80"><span class="err" id="name-err"></span></div>
+  <h2>Daily goals</h2>
+  <p class="muted" style="margin-top:-18px">These are general starting points for an adult. A dietitian or doctor can set ones that suit you.</p>
+  <div class="goals">{% for k, l in [('calorie_goal','Calories (kcal)'),('protein_goal','Protein (g)'),('carbohydrate_goal','Carbohydrates (g)'),('fat_goal','Fat (g)'),('fibre_goal','Fibre (g)')] %}
+    <div class="field"><label for="{{ k }}">{{ l }}</label><input id="{{ k }}" type="number" inputmode="numeric" value="{{ g.user[k] }}"><span class="err" id="{{ k }}-err"></span></div>{% endfor %}</div>
+  <div><button class="btn">Save changes</button></div>
+</form>
+<section style="max-width:640px;margin-top:40px"><h2>Delete account</h2><p style="margin:6px 0 14px">This removes your account, meals and photos for good.</p>
+<form class="row" id="del" style="align-items:end"><div class="field" style="flex:1 1 240px"><label for="password">Your password</label><input type="password" id="password" autocomplete="current-password"></div><button class="btn bad">Delete account</button></form><p class="err" id="password-err" role="alert"></p></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/settings.js') }}"></script>{% endblock %}

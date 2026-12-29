@@ -1,0 +1,47 @@
+classDiagram
+ direction LR
+ class User{
+  +int user_id
+  +string name
+  +string email
+  +string password_hash
+  +int calorie_goal
+ }
+ class MealRecord{
+  +int meal_id
+  +date meal_date
+  +enum meal_type
+  +string image_path
+ }
+ class MealItem{
+  +int meal_item_id
+  +float estimated_weight
+  +enum weight_source
+  +float estimated_calories
+  +float confidence_score
+ }
+ class FoodItem{
+  +int food_id
+  +string food_key
+  +string food_name
+  +float calories_per_100g
+  +float serving_grams
+ }
+ class Analyzer{
+  +analyze(image)
+  +region(image, box)
+  +remove_overlaps(parts)
+ }
+ class Recognizer{
+  +classify(images)
+  +food_mask(image)
+  +heatmap(result)
+ }
+ class Detector{
+  +propose(image)
+ }
+ User "1" --> "*" MealRecord
+ MealRecord "1" *-- "1..*" MealItem
+ MealItem "*" --> "1" FoodItem
+ Analyzer --> Recognizer
+ Analyzer --> Detector

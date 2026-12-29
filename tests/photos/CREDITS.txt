@@ -1,0 +1,1 @@
+Photos: idli, jalebi, masala_dosa, pizza, samosa from SohlHealth Indian Food Classification (CC BY 4.0), test split. grilled_cheese_sandwich and not_food from COCO 2017 validation (Flickr, Creative Commons).

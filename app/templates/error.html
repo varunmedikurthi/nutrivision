@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}{{ code }} | NutriVision{% endblock %}
+{% block main %}<div class="empty"><h1>{{ "This page does not exist" if code == 404 else "That did not work" }}</h1><p>{{ message }}</p><a class="btn" href="/">Go to the start page</a></div>{% endblock %}

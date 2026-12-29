@@ -1,0 +1,8 @@
+flowchart TB
+ s(("Start")) --> a["Upload photo"] --> b{"Valid JPG or PNG?"}
+ b -->|No| e["Show what to fix"] --> a
+ b -->|Yes| c["Run AI model"] --> d{"Food found?"}
+ d -->|No| m["Box or name the food by hand"] --> g
+ d -->|Yes| f{"Confident?"}
+ f -->|No| h["Warn and offer other guesses"] --> g["Check names and weights"]
+ f -->|Yes| g --> k["Save meal"] --> z(("End"))

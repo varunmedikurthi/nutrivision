@@ -1,0 +1,18 @@
+sequenceDiagram
+ actor U as User
+ participant B as Browser
+ participant F as Flask API
+ participant M as AI models
+ participant D as MySQL
+ U->>B: Choose a photo
+ B->>F: POST /api/analyze-food
+ F->>F: Validate and re-encode
+ F->>M: Propose regions, classify each
+ M-->>F: Labels, confidence, food area
+ F->>D: Read nutrition per 100 g
+ D-->>F: Values
+ F-->>B: Foods, portions, calories (JSON)
+ U->>B: Correct names or weights
+ B->>F: POST /api/meals
+ F->>D: Insert meal and items
+ F-->>B: Saved meal

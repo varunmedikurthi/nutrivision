@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% set new = mode == 'register' %}{% block title %}{{ "Create an account" if new else "Log in" }} | NutriVision{% endblock %}
+{% block main %}
+<div class="auth">
+  <h1>{{ "Create an account" if new else "Log in" }}</h1>
+  <form id="auth" data-mode="{{ mode }}" novalidate>
+    {% if new %}<div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80" required><span class="err" id="name-err"></span></div>{% endif %}
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="190" required><span class="err" id="email-err"></span></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="{{ 'new-password' if new else 'current-password' }}" maxlength="128" required>
+      {% if new %}<span class="small muted">At least 8 characters, with a letter and a number.</span>{% endif %}<span class="err" id="password-err"></span></div>
+    <p class="err" id="form-err" role="alert"></p>
+    <button class="btn">{{ "Create account" if new else "Log in" }}</button>
+  </form>
+  <p>{% if new %}Already have an account? <a href="/login">Log in</a>{% else %}New here? <a href="/register">Create an account</a>{% endif %}</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}

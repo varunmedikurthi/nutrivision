@@ -1,0 +1,14 @@
+flowchart LR
+ U["User"]
+ subgraph S["NutriVision"]
+  direction TB
+  a(["Register and log in"])
+  b(["Upload or capture a photo"])
+  c(["View recognised foods and nutrition"])
+  d(["Correct food or weight"])
+  e(["Set scale with a reference object"])
+  f(["Save, edit or delete a meal"])
+  g(["View history and daily summary"])
+  h(["Set daily goals"])
+ end
+ U --- a & b & c & d & e & f & g & h

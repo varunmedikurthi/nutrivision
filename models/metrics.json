@@ -1,0 +1,257 @@
+{
+ "model": "EfficientNetV2-B0, ImageNet weights, new classifier trained",
+ "classes": 175,
+ "test_images": 28695,
+ "accuracy": 0.7267468200034849,
+ "top5_accuracy": 0.9170935703084161,
+ "precision_macro": 0.7066344566874152,
+ "recall_macro": 0.7490861460891902,
+ "f1_macro": 0.7189988203812758,
+ "f1_weighted": 0.726410508106507,
+ "groups": {
+  "food101": {
+   "images": 25250,
+   "accuracy": 0.7154851485148515,
+   "top5_accuracy": 0.9123168316831683
+  },
+  "indian": {
+   "images": 3045,
+   "accuracy": 0.7852216748768472,
+   "top5_accuracy": 0.9461412151067323
+  },
+  "not_food": {
+   "images": 400,
+   "accuracy": 0.9925,
+   "top5_accuracy": 0.9975
+  }
+ },
+ "temperature": 0.7200000000000004,
+ "calibration_error_before": 0.16801377783244983,
+ "calibration_error_after": 0.020820904719297786,
+ "confident_at": 0.68,
+ "uncertain_at": 0.34,
+ "confident_share": 0.5836556891444502,
+ "accuracy_when_confident": 0.9239312156675424,
+ "accuracy_when_not": 0.4503222566334645,
+ "food_called_not_food": 0.0003887612652412087,
+ "history": {
+  "stage1": {
+   "accuracy": [
+    0.5746338367462158,
+    0.7166738510131836,
+    0.747666597366333,
+    0.7638809084892273,
+    0.7726163268089294,
+    0.78029865026474,
+    0.7869998216629028,
+    0.7891297936439514,
+    0.78867506980896,
+    0.792396605014801,
+    0.7948018312454224,
+    0.8089101314544678,
+    0.8129786252975464,
+    0.812751293182373
+   ],
+   "loss": [
+    2.327353000640869,
+    1.7987949848175049,
+    1.7054632902145386,
+    1.6610252857208252,
+    1.6338608264923096,
+    1.6173619031906128,
+    1.607224464416504,
+    1.6003460884094238,
+    1.5977815389633179,
+    1.5957242250442505,
+    1.5898305177688599,
+    1.553809404373169,
+    1.5470346212387085,
+    1.5448241233825684
+   ],
+   "val_accuracy": [
+    0.6634217500686646,
+    0.6904356479644775,
+    0.7026040554046631,
+    0.7045509815216064,
+    0.7091749906539917,
+    0.7147724628448486,
+    0.719153106212616,
+    0.7193964719772339,
+    0.7223168611526489,
+    0.7213433980941772,
+    0.7184229493141174,
+    0.7286444306373596,
+    0.7271842360496521,
+    0.730591356754303
+   ],
+   "val_loss": [
+    2.1451785564422607,
+    2.043452024459839,
+    2.0074894428253174,
+    1.9918872117996216,
+    1.985676646232605,
+    1.9810101985931396,
+    1.980825424194336,
+    1.983711838722229,
+    1.9806034564971924,
+    1.983752727508545,
+    1.9836320877075195,
+    1.9676218032836914,
+    1.9668009281158447,
+    1.967539668083191
+   ],
+   "learning_rate": [
+    0.0020000000949949026,
+    0.0020000000949949026,
+    0.0020000000949949026,
+    0.0020000000949949026,
+    0.0020000000949949026,
+    0.0020000000949949026,
+    0.0020000000949949026,
+    0.0020000000949949026,
+    0.0020000000949949026,
+    0.0020000000949949026,
+    0.0020000000949949026,
+    0.000800000037997961,
+    0.000800000037997961,
+    0.000800000037997961
+   ]
+  },
+  "stage2": [],
+  "stage1_test": 0.7267468200034849,
+  "stage2_test": 0.7267468200034849,
+  "indian_photos": 19985,
+  "indian_groups": 16753,
+  "dropped": 0,
+  "train_views": 83568,
+  "val": 4109,
+  "test": 28695
+ },
+ "mask": {
+  "food_iou": 0.8547488904693932,
+  "pixel_accuracy": 0.9148237229342957,
+  "images": 1312
+ },
+ "top_confusions": [
+  {
+   "true": "steak",
+   "predicted": "filet_mignon",
+   "count": 45,
+   "of": 250
+  },
+  {
+   "true": "apple_pie",
+   "predicted": "bread_pudding",
+   "count": 38,
+   "of": 250
+  },
+  {
+   "true": "filet_mignon",
+   "predicted": "steak",
+   "count": 33,
+   "of": 250
+  },
+  {
+   "true": "pork_chop",
+   "predicted": "steak",
+   "count": 30,
+   "of": 250
+  },
+  {
+   "true": "tuna_tartare",
+   "predicted": "beef_tartare",
+   "count": 30,
+   "of": 250
+  },
+  {
+   "true": "cheesecake",
+   "predicted": "strawberry_shortcake",
+   "count": 28,
+   "of": 250
+  },
+  {
+   "true": "lobster_bisque",
+   "predicted": "clam_chowder",
+   "count": 26,
+   "of": 250
+  },
+  {
+   "true": "hamburger",
+   "predicted": "pulled_pork_sandwich",
+   "count": 25,
+   "of": 297
+  },
+  {
+   "true": "nachos",
+   "predicted": "tacos",
+   "count": 24,
+   "of": 250
+  },
+  {
+   "true": "chocolate_mousse",
+   "predicted": "chocolate_cake",
+   "count": 23,
+   "of": 250
+  },
+  {
+   "true": "pork_chop",
+   "predicted": "filet_mignon",
+   "count": 22,
+   "of": 250
+  },
+  {
+   "true": "falafel",
+   "predicted": "crab_cakes",
+   "count": 21,
+   "of": 250
+  },
+  {
+   "true": "tiramisu",
+   "predicted": "chocolate_cake",
+   "count": 20,
+   "of": 250
+  },
+  {
+   "true": "dal_makhani",
+   "predicted": "dal_tadka",
+   "count": 20,
+   "of": 109
+  },
+  {
+   "true": "grilled_salmon",
+   "predicted": "pork_chop",
+   "count": 20,
+   "of": 250
+  },
+  {
+   "true": "shrimp_and_grits",
+   "predicted": "ravioli",
+   "count": 20,
+   "of": 250
+  },
+  {
+   "true": "tiramisu",
+   "predicted": "carrot_cake",
+   "count": 20,
+   "of": 250
+  },
+  {
+   "true": "scallops",
+   "predicted": "foie_gras",
+   "count": 19,
+   "of": 250
+  },
+  {
+   "true": "prime_rib",
+   "predicted": "steak",
+   "count": 19,
+   "of": 250
+  },
+  {
+   "true": "ramen",
+   "predicted": "pho",
+   "count": 19,
+   "of": 250
+  }
+ ]
+}

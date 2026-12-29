@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Meal history | NutriVision{% endblock %}
+{% block main %}
+<div class="head"><h1>Meal history</h1><a class="btn line tight" href="/api/export.csv" download>Download as CSV</a></div>
+<form class="filters" id="filters"><div class="field"><label for="from">From</label><input type="date" id="from"></div><div class="field"><label for="to">To</label><input type="date" id="to"></div><div class="field"><label for="ftype">Meal</label><select id="ftype"><option value="">All meals</option><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="snack">Snack</option><option value="dinner">Dinner</option></select></div><p class="muted" id="count" role="status"></p></form>
+<div class="history" id="list"></div><div class="row" id="pager" style="margin-top:24px"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}
