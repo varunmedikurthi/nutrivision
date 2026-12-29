@@ -1,0 +1,85 @@
+<main>
+  <div class="head"><h1>Analyse a meal</h1>@if (step() !== 'start' && step() !== 'camera') { <button type="button" class="btn line tight" (click)="restart()">Start with another photo</button> }</div>
+  <input type="file" id="file" #file accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="sr" tabindex="-1" aria-label="Photo file" (change)="chosen(file)">
+
+  @if (step() === 'start') {
+    <div class="drop" [class.over]="over()" (dragover)="$event.preventDefault(); over.set(true)" (dragleave)="over.set(false)" (drop)="dropped($event)">
+      <h2>Drop a photo of your meal here</h2>
+      <p class="muted">JPG or PNG, up to 10 MB</p>
+      <div class="row" style="justify-content:center"><button type="button" class="btn" (click)="file.click()">Choose a photo</button><button type="button" class="btn line" (click)="openCamera()">Use camera</button></div>
+      <button type="button" class="link" (click)="startWithoutPhoto()">Add foods without a photo</button>
+    </div>
+  }
+
+  @if (step() === 'camera') {
+    <section class="stack" style="max-width:680px;margin:0 auto">
+      <div class="stage"><video #video [srcObject]="stream()" autoplay playsinline [muted]="true"></video></div>
+      <div class="row"><button type="button" class="btn" (click)="shoot()">Take photo</button><button type="button" class="btn line" (click)="closeCamera()">Cancel</button></div>
+    </section>
+  }
+
+  @if (step() === 'photo' || step() === 'result') {
+    <section class="work">
+      @if (photo()) {
+        <div class="stack" id="photo-side" style="gap:16px">
+          <div class="stage" #stage [class.draw]="tool()" (pointerdown)="down($event)" (pointermove)="move($event)" (pointerup)="up($event)" (pointercancel)="cancel()">
+            <img [src]="photo()" alt="Your meal photo" draggable="false">
+            @if (showHeat()) { <img class="heat" [src]="heatmap()" alt=""> }
+            <svg class="over" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+              @for (s of shapes(); track $index) { <rect class="box" [attr.x]="s.b[0] * 1000" [attr.y]="s.b[1] * 1000" [attr.width]="(s.b[2] - s.b[0]) * 1000" [attr.height]="(s.b[3] - s.b[1]) * 1000" [attr.stroke]="s.color" /> }
+              @if (draft(); as d) { <rect class="box" stroke="#fff" stroke-dasharray="8 6" [attr.x]="d[0] * 1000" [attr.y]="d[1] * 1000" [attr.width]="(d[2] - d[0]) * 1000" [attr.height]="(d[3] - d[1]) * 1000" /> }
+              @if (line(); as l) {
+                <line class="box" stroke="#2a1736" style="stroke-width:7" [attr.x1]="l[0] * 1000" [attr.y1]="l[1] * 1000" [attr.x2]="l[2] * 1000" [attr.y2]="l[3] * 1000" />
+                <line class="box" stroke="#fff" [attr.x1]="l[0] * 1000" [attr.y1]="l[1] * 1000" [attr.x2]="l[2] * 1000" [attr.y2]="l[3] * 1000" />
+              }
+            </svg>
+            @for (s of shapes(); track $index) { @if (s.tag) { <span class="tag" [style.left.%]="s.b[0] * 100" [style.top.%]="s.b[1] * 100" [style.background]="s.color">{{ s.tag }}</span> } }
+            @if (busy()) { <div class="busy"><div class="spin"></div><span role="status">Looking for foods</span></div> }
+          </div>
+          @if (step() === 'photo') {
+            <div class="row"><button type="button" class="btn" id="go" [disabled]="busy()" (click)="analyse()">Analyse photo</button><button type="button" class="btn line" [disabled]="busy()" (click)="file.click()">Choose another</button></div>
+          } @else {
+            <div class="row"><button type="button" class="btn line tight" [attr.aria-pressed]="tool() === 'box'" (click)="toggle('box')">Box a missed food</button><button type="button" class="btn line tight" [attr.aria-pressed]="tool() === 'line'" (click)="toggle('line')">Set the scale</button><button type="button" class="btn line tight" [attr.aria-pressed]="showHeat()" (click)="showHeat.set(!showHeat())">Show what the model looked at</button></div>
+            @if (tool(); as t) { <p class="note">{{ t === 'box' ? 'Drag a box around one food on the photo.' : 'Drag a line across something whose size you know, such as your plate from edge to edge.' }}</p> }
+            @if (line()) {
+              <form class="row" id="scale" (submit)="estimate($event)">
+                <div class="field" style="flex:1 1 190px"><label for="ref">What did you mark?</label><select id="ref" #ref (change)="length.set(+ref.value)">@for (r of references; track r[1]) { <option [value]="r[0]">{{ r[1] }}</option> }</select></div>
+                <div class="field" style="flex:0 1 120px"><label for="cm">Length in cm</label><input id="cm" type="number" min="1" max="100" step="0.01" [value]="length() || ''" #cm (input)="length.set(cm.valueAsNumber)"></div>
+                <button class="btn tight" style="align-self:end">Estimate weights</button>
+              </form>
+            }
+          }
+        </div>
+      }
+      @if (step() === 'result') {
+        <div id="results">
+          <p class="note" id="verdict" role="status" style="margin-bottom:20px">{{ verdict() }}</p>
+          <div class="panel">
+            @for (r of rows(); track r.id) {
+              @let n = nutrientsOf(r); @let changed = r.food.food_id !== r.original;
+              <div class="item">
+                <div class="item-top"><button type="button" class="name" title="Change food" (click)="choose(r)">@if (r.boxes.length) { <span class="swatch" [style.background]="r.color"></span> }{{ r.food.name }}<span class="sr">, change food</span></button><span class="kcal num">{{ n.calories | whole }}<span> kcal</span></span></div>
+                @if (r.confidence === null) { <span class="small muted">Added by you</span> } @else if (changed) { <span class="small muted">You changed the model's guess</span> }
+                @else {
+                  <div class="meter"><span>{{ r.confidence * 100 | whole }}% sure</span><i [style.--v]="r.confidence * 100 + '%'" [style.--c]="r.state === 'confident' ? '#2f6b3c' : '#c98a00'"></i></div>
+                  @if (r.state !== 'confident' && r.alternatives.length) { <div><p class="small" style="margin-bottom:7px">Or is it one of these?</p><div class="chips">@for (a of r.alternatives; track a.food.food_id) { <button type="button" class="chip" (click)="setFood(r, a.food)">{{ a.food.name }}</button> }</div></div> }
+                }
+                <div class="row between"><div class="grams"><label class="sr" [for]="'w' + r.id">Weight of {{ r.food.name }} in grams</label><input type="number" min="1" max="5000" step="any" inputmode="decimal" [id]="'w' + r.id" [value]="r.weight || ''" #w (input)="setWeight(r, w.valueAsNumber)"><span>g</span></div><span class="small muted source">{{ source(r) }}</span></div>
+                <div class="macro num">@for (m of macros; track m.key) { <div><b>{{ n[m.key] | grams }}</b>{{ m.name }}</div> }</div>
+                <div><button type="button" class="link small" [attr.aria-label]="'Remove ' + r.food.name" (click)="remove(r)">Remove</button></div>
+              </div>
+            } @empty { <p class="muted">No foods yet.</p> }
+            <button type="button" class="link" style="margin-top:12px" (click)="addAnother()">Add another food</button>
+          </div>
+          @if (unnamed().length) { <app-unnamed-foods [foods]="unnamed()" (picked)="nameIt($event.place, $event.food)" (search)="searchFor($event)" (skipped)="ignore($event)" /> }
+          <div class="sum"><div class="item-top"><h2>Whole meal, estimated</h2><span class="kcal num">{{ totals().calories | whole }}<span> kcal</span></span></div><div class="macro num">@for (m of macros; track m.key) { <div><b>{{ totals()[m.key] | grams }}</b>{{ m.name }}</div> }</div></div>
+          <form class="save" (submit)="save($event)">
+            <div class="field"><label for="type">Meal</label><select id="type" #t (change)="type.set($any(t.value))">@for (m of mealTypes; track m) { <option [value]="m" [selected]="m === type()">{{ m | capital }}</option> }</select></div>
+            <div class="field"><label for="date">Date</label><input type="date" id="date" [value]="date()" [max]="today" #d (change)="date.set(d.value || today)"></div>
+            <button class="btn" id="savebtn" [disabled]="!rows().length || saving()">Save meal</button>
+          </form>
+        </div>
+      }
+    </section>
+  }
+</main>

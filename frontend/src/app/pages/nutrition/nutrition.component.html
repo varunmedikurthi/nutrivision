@@ -1,0 +1,23 @@
+<main>
+  <div class="head"><h1>Nutrition</h1><div class="row">
+    <div class="field"><label for="day">Day</label><input type="date" id="day" [value]="day()" [max]="today" (change)="day.set(d.value || today)" #d></div>
+    <div class="field"><label for="days">Period</label><select id="days" (change)="days.set(+p.value)" #p><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></div></div></div>
+  @if (data(); as s) {
+    <div class="dash">
+      <section class="panel"><h2>{{ s.date | niceDate }}</h2><div class="scroll"><table style="margin-top:12px"><thead><tr><th>Nutrient</th><th class="r">Eaten</th><th class="r">Goal</th><th class="r">Of goal</th></tr></thead><tbody>
+        @for (r of rows; track r.key) {
+          <tr><td><span class="swatch" [style.background]="r.color"></span>{{ r.long }}</td><td class="r">{{ s.day[r.key] | whole }} {{ r.unit }}</td><td class="r">{{ s.goals[r.key] | whole }} {{ r.unit }}</td><td class="r">{{ 100 * s.day[r.key] / s.goals[r.key] | whole }}%</td></tr>
+        }</tbody></table></div></section>
+      <section class="panel" style="margin:0"><h2>Calories by meal</h2><app-bar-chart label="Bar chart of calories by meal type" [names]="mealNames" [series]="byMeal()" /></section>
+    </div>
+    <section class="panel" style="margin-top:28px"><h2>Calories per day</h2>
+      <p class="muted">@if (s.days_logged) { Average {{ s.average.calories | whole }} kcal over {{ s.days_logged }} logged {{ s.days_logged === 1 ? 'day' : 'days' }}. } @else { No meals logged in this period. }</p>
+      <app-bar-chart class="tall" label="Bar chart of calories per day" [names]="names()" [series]="calories()" /></section>
+    <div class="dash" style="margin-top:28px">
+      <section class="panel"><h2>Protein, carbohydrates, fat and fibre per day</h2><app-bar-chart class="tall" label="Stacked bar chart of nutrients in grams per day" unit="grams" [stacked]="true" [names]="names()" [series]="macros()" /></section>
+      <section class="panel" style="margin:0"><h2>Where the calories came from</h2><div class="scroll"><table style="margin-top:12px"><thead><tr><th>Food</th><th class="r">Times</th><th class="r">kcal</th></tr></thead><tbody>
+        @for (f of s.top_foods; track f.name) { <tr><td>{{ f.name }}</td><td class="r">{{ f.times }}</td><td class="r">{{ f.calories | whole }}</td></tr> }
+        @empty { <tr><td colspan="3" class="muted">Save a meal in this period to see its foods here.</td></tr> }</tbody></table></div></section>
+    </div>
+  }
+</main>

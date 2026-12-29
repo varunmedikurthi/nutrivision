@@ -1,0 +1,5 @@
+.facts{columns:2;column-gap:48px}
+.facts div{break-inside:avoid;margin-bottom:20px}
+@media(max-width:760px){
+  .facts{grid-template-columns:1fr;columns:1}
+}

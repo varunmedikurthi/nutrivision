@@ -1,0 +1,13 @@
+<h2>Also on the plate</h2>
+<p class="muted">The model saw food here but is not sure what it is. Pick a name to count it.</p>
+@for (u of foods(); track u.id) {
+  <div class="place">
+    <span class="number" aria-hidden="true">{{ u.number }}</span>
+    <div>
+      <div class="chips" role="group" [attr.aria-label]="'Guesses for food ' + u.number">
+        @for (f of guesses(u); track f.food_id) { <button type="button" class="chip" (click)="picked.emit({ place: u, food: f })">{{ f.name }}</button> }
+      </div>
+      <div class="more"><button type="button" class="link small" (click)="search.emit(u)">Something else</button><button type="button" class="link small" (click)="skipped.emit(u)">Ignore</button></div>
+    </div>
+  </div>
+}

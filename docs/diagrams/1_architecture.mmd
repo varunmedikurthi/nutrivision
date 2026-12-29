@@ -1,10 +1,10 @@
 flowchart TB
- U["User's browser<br/>HTML, CSS, JavaScript, Chart.js"] <-->|"HTTPS, JSON"| F["Flask application<br/>pages, REST API, login"]
+ U["User's browser<br/>Angular, TypeScript, Chart.js"] <-->|"HTTPS, JSON"| F["FastAPI server<br/>REST API, login"]
  F --> V["Image checks<br/>type, size, re-encoding"]
  V --> D["Region proposal<br/>YOLOX-S and food mask"]
  D --> C["Food classifier<br/>EfficientNetV2-B0"]
  C --> P["Portion estimate<br/>serving, reference or typed"]
  P --> N["Nutrition calculation"]
  N --> F
- F <--> DB[("MySQL")]
+ F <--> DB[("PostgreSQL")]
  F <--> S[("Photo folder")]

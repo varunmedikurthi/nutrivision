@@ -1,0 +1,17 @@
+<main>
+  @if (session.user(); as u) {
+    <div class="head"><div><h1>Settings</h1><p class="muted">{{ u.email }}</p></div><button class="btn line tight" (click)="logout()">Log out</button></div>
+    <form class="panel stack" style="max-width:640px" #f (submit)="save($event, f)" novalidate>
+      <div class="field"><label for="name">Name</label><input id="name" name="name" [value]="u.name" maxlength="80" [attr.aria-invalid]="errors()['name'] ? true : null"><span class="err">{{ errors()['name'] }}</span></div>
+      <h2>Daily goals</h2>
+      <p class="muted" style="margin-top:-18px">These are general starting points for an adult. A dietitian or doctor can set ones that suit you.</p>
+      <div class="goals">@for (g of goals; track g.key) {
+        <div class="field"><label [for]="g.key">{{ g.label }}</label><input [id]="g.key" [name]="g.key" type="number" inputmode="numeric" [value]="u[g.key]" [attr.aria-invalid]="errors()[g.key] ? true : null"><span class="err">{{ errors()[g.key] }}</span></div>
+      }</div>
+      <div><button class="btn">Save changes</button></div>
+    </form>
+    <section style="max-width:640px;margin-top:40px"><h2>Delete account</h2><p style="margin:6px 0 14px">This removes your account, meals and photos for good.</p>
+      <form class="row" style="align-items:end" (submit)="remove($event, p.value)"><div class="field" style="flex:1 1 240px"><label for="password">Your password</label><input type="password" id="password" autocomplete="current-password" #p></div><button class="btn bad">Delete account</button></form>
+      <p class="err" role="alert">{{ errors()['password'] }}</p></section>
+  }
+</main>

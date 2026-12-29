@@ -1,0 +1,5 @@
+:host { display: block; background: var(--surface); border-radius: 14px; padding: 24px; margin-top: 20px; }
+.place { display: grid; grid-template-columns: 32px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--steel); }
+.place:last-child { border: 0; padding-bottom: 0; }
+.number { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 600; display: grid; place-items: center; }
+.more { display: flex; gap: 18px; margin-top: 6px; }

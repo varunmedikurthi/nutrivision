@@ -10,7 +10,7 @@ import numpy as np
 class Up(io.BytesIO):
     def __init__(self, data, filename):
         super().__init__(data)
-        self.filename = filename
+        self.filename, self.file = filename, self
 
 
 def test_accepts_jpg_and_png():

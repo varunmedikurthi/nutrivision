@@ -1,0 +1,12 @@
+<header class="bar"><div class="bar-in">
+  <a class="brand" routerLink="/"><img src="icon.svg" width="34" height="34" alt="">NutriVision</a>
+  <nav aria-label="Main">
+    @if (user()) {
+      @for (l of links; track l.path) {
+        <a [routerLink]="l.path" routerLinkActive="now" ariaCurrentWhenActive="page">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path [attr.d]="l.icon" /></svg>{{ l.name }}</a>
+      }
+    } @else { <a routerLink="/how-it-works" routerLinkActive="now" ariaCurrentWhenActive="page">How it works</a> }
+  </nav>
+  @if (user()) { <a class="plain" routerLink="/settings">{{ firstName() }}</a> } @else { <a class="plain" routerLink="/login">Log in</a> }
+</div></header>

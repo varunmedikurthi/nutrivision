@@ -1,13 +1,13 @@
 flowchart LR
  U["User"] -->|"credentials"| A(("1<br/>Authenticate"))
- A <--> D1[("D1 Users")]
+ A <--> D1[("D1 users")]
  U -->|"photo"| B(("2<br/>Validate photo"))
  B -->|"clean image"| C(("3<br/>Recognise food"))
  C -->|"labels, confidence, area"| E(("4<br/>Estimate portion and nutrition"))
- D2[("D2 Food_Items")] -->|"values per 100 g"| E
+ D2[("D2 food_items")] -->|"values per 100 g"| E
  E -->|"estimate"| U
  U -->|"corrected meal"| G(("5<br/>Save meal"))
- G --> D3[("D3 Meal_Records and Meal_Items")]
+ G --> D3[("D3 meal_records and meal_items")]
  D3 --> H(("6<br/>Summarise"))
  D2 --> H
  H -->|"charts, history"| U

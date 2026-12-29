@@ -10,6 +10,9 @@ Run in this folder, in order:
 | 1 | `python 1_extract_features.py` | Resizes and augments photos, runs the frozen lower network once, caches the result |
 | 2 | `python 2_train.py` | Splits the data, trains the classifier, fine-tunes the upper network |
 | 3 | `python 3_train_mask.py` | Trains the food / background mask |
+| 3b | `python 3b_plate_views.py` | Makes extra training pictures of food in bowls and on plates |
+| 3c | `python 3c_real_plates.py` | Reads the labelled dishes from real thali photos (`plate_labels.json`) |
+| 3d | `python 3d_train_with_plates.py` | Trains the classifier again with both |
 | 4 | `python 4_export_evaluate.py` | Writes `models/food_model.keras`, metrics and figures |
 
 Needs the packages in `requirements.txt` plus `pyarrow scikit-learn matplotlib`.

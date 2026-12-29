@@ -1,19 +1,19 @@
 erDiagram
  direction LR
- Users ||--o{ Meal_Records : logs
- Meal_Records ||--|{ Meal_Items : contains
- Food_Items ||--o{ Meal_Items : "is used in"
- Users { int user_id PK
+ users ||--o{ meal_records : logs
+ meal_records ||--|{ meal_items : contains
+ food_items ||--o{ meal_items : "is used in"
+ users { int user_id PK
   string name
   string email UK
   string password_hash
   datetime created_at }
- Meal_Records { int meal_id PK
+ meal_records { int meal_id PK
   int user_id FK
   date meal_date
   enum meal_type
   string image_path }
- Meal_Items { int meal_item_id PK
+ meal_items { int meal_item_id PK
   int meal_id FK
   int food_id FK
   int predicted_food_id FK
@@ -21,7 +21,7 @@ erDiagram
   enum weight_source
   float estimated_calories
   float confidence_score }
- Food_Items { int food_id PK
+ food_items { int food_id PK
   string food_name
   float calories_per_100g
   float protein_per_100g

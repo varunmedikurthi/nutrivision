@@ -1,0 +1,35 @@
+.drop{border:3px dashed var(--rim);border-radius:50%;width:min(480px,100%);aspect-ratio:1;margin:0 auto;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:50px;background:#fff}
+.drop.over{border-color:var(--brinjal);background:#fbf6ff}
+.work{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:32px;align-items:start}
+.stage{position:relative;background:var(--ink);border-radius:10px;overflow:hidden;touch-action:manipulation}
+.stage img,.stage video{width:100%;height:auto}
+.stage .heat{position:absolute;inset:0;width:100%;height:100%}
+.stage svg.over{position:absolute;inset:0;width:100%;height:100%}
+.stage.draw{touch-action:none;cursor:crosshair}
+.box{fill:none;stroke-width:3;vector-effect:non-scaling-stroke}
+.tag{position:absolute;font-weight:600;font-size:.92rem;line-height:1.2;padding:4px 10px;border-radius:0 0 8px 0;color:var(--ink);max-width:75%;pointer-events:none}
+.busy{position:absolute;inset:0;background:rgba(42,23,54,.62);display:grid;place-content:center;justify-items:center;color:#fff;font-weight:600;gap:14px}
+.spin{width:54px;height:54px;border-radius:50%;border:6px solid #ffffff55;border-top-color:var(--turmeric);animation:s 1s linear infinite}
+@keyframes s{to{rotate:360deg}}
+.item{padding:18px 0;border-bottom:1px solid var(--steel);display:grid;gap:9px}
+.item:first-child{padding-top:0}
+.item-top{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.meter{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;font-size:.96rem}
+.meter i{display:block;height:8px;border-radius:9px;background:var(--steel);overflow:hidden}
+.meter i::after{content:"";display:block;height:100%;width:var(--v);background:var(--c);border-radius:9px}
+.grams{display:inline-flex;align-items:center;gap:8px}
+.grams input{width:98px;text-align:right}
+.macro{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:.96rem}
+.macro b{display:block;font-weight:600;font-size:1.05rem}
+.sum{background:var(--steel);border-radius:14px;padding:20px 22px;margin-top:20px;display:grid;gap:14px}
+.save{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.save .btn{grid-column:1/-1}
+@media(max-width:900px){
+  .work{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .drop{padding:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .spin{animation-duration:4s}
+}

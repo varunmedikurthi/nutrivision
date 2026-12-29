@@ -1,0 +1,17 @@
+@if (ui.picker(); as p) {
+  <dialog appModal (closed)="choose(null)" aria-labelledby="picktitle">
+    <div class="row between"><h2 id="picktitle">{{ p.title }}</h2><button type="button" class="link" (click)="choose(null)">Close</button></div>
+    <div class="field" style="margin-top:14px"><label for="foodq">Search by name</label><input id="foodq" type="search" autocomplete="off" (input)="query.set(box.value)" #box></div>
+    <ul class="picks">
+      @for (f of hits(); track f.food_id) {
+        <li><button type="button" (click)="choose(f)"><span>{{ f.name }}</span><span class="muted num small">{{ f.per_100g.calories | whole }} kcal / 100 g</span></button></li>
+      } @empty { <li class="muted" style="padding:14px 6px">No food matches. Try a shorter word.</li> }
+    </ul>
+  </dialog>
+}
+@if (ui.question(); as q) {
+  <dialog appModal (closed)="q.done(false)" aria-labelledby="qtitle">
+    <h2 id="qtitle">{{ q.title }}</h2><p style="margin:10px 0 20px">{{ q.text }}</p>
+    <div class="row"><button type="button" class="btn bad" (click)="q.done(true)">{{ q.action }}</button><button type="button" class="btn line" (click)="q.done(false)">Cancel</button></div>
+  </dialog>
+}

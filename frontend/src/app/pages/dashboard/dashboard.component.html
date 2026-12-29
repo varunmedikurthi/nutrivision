@@ -1,0 +1,19 @@
+<main>
+  <div class="head"><div><h1>Today</h1><p class="muted">{{ left() }}</p></div><a class="btn sun" routerLink="/analyse">Analyse a meal</a></div>
+  @if (summary(); as s) {
+    <div class="dash">
+      <div class="panel"><app-thali [day]="s.day" [goals]="s.goals" /><p class="small muted" style="text-align:center;margin-top:14px">Each katori is full when you reach that goal. <a routerLink="/settings">Change goals</a></p></div>
+      <div class="stack">
+        <section class="panel"><h2>Recent meals</h2>
+          <ul class="meals">
+            @for (m of meals(); track m.meal_id) {
+              <li class="meal">
+                @if (m.image) { <img class="thumb" [src]="m.image" alt="" width="76" height="76"> } @else { <span class="thumb" aria-hidden="true">No photo</span> }
+                <div><b>{{ names(m) }}</b><div class="small muted">{{ when(m) }}</div></div><span class="kcal num">{{ m.totals.calories | whole }}<span> kcal</span></span></li>
+            } @empty { <li class="empty"><p>Your saved meals will show up here. Start with a photo of your next one.</p><a class="btn tight" routerLink="/analyse">Analyse a meal</a></li> }
+          </ul></section>
+        <section class="panel" style="margin:0"><h2>Calories, last 7 days</h2><app-bar-chart label="Bar chart of calories for the last 7 days" [names]="labels(s)" [series]="bars(s)" /></section>
+      </div>
+    </div>
+  }
+</main>

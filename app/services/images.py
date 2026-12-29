@@ -22,7 +22,7 @@ def read_upload(file):
         raise BadImage("Choose a photo first.")
     if file.filename.rsplit(".", 1)[-1].lower() not in EXTENSIONS:
         raise BadImage("Use a JPG, JPEG or PNG photo.")
-    data = file.read()
+    data = file.file.read()
     if not data:
         raise BadImage("That file is empty.")
     try:
@@ -67,3 +67,7 @@ def sweep(folder, keep, max_age):
         p = path_of(n, folder)
         if p and n not in keep and os.path.getmtime(p) < limit:
             os.remove(p)
+
+
+def exists(path):
+    return bool(path) and os.path.exists(path)

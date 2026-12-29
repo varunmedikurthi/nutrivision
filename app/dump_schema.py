@@ -1,16 +1,11 @@
-"""python -m app.dump_schema > database/schema.sql : write the tables as plain MySQL."""
-from sqlalchemy.dialects import mysql
-from sqlalchemy.schema import CreateIndex, CreateTable
-from .extensions import db
-from . import models  # noqa: F401  (registers the tables)
+"""python -m app.dump_schema : write the tables to database/schema.sql as plain PostgreSQL."""
+from pathlib import Path
+from sqlalchemy import create_mock_engine
+from .models import Base
 
-print("""-- NutriVision database, MySQL 8.0 or later.
--- Run as an administrator:   mysql -u root -p < database/schema.sql
--- Then load the nutrition data:   flask --app run init-db
-
-CREATE DATABASE IF NOT EXISTS nutrivision CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-USE nutrivision;""")
-for t in db.metadata.sorted_tables:
-    ddl = str(CreateTable(t, if_not_exists=True).compile(dialect=mysql.dialect())).strip().replace("\t", "    ")
-    extra = "".join(f",\n    {'UNIQUE ' if i.unique else ''}INDEX {i.name} ({', '.join(c.name for c in i.columns)})" for i in sorted(t.indexes, key=lambda i: i.name))
-    print("\n" + ddl.rstrip(")\n ").rstrip() + (")" if ddl.rstrip(")\n ").count("(") - ddl.rstrip(")\n ").count(")") > 1 else "") + extra + "\n) ENGINE=InnoDB;")
+out = ["-- NutriVision database, PostgreSQL 14 or later.",
+       "-- setup_postgres.py creates all of this for you. To do it by hand, connect to an empty database and run this file,",
+       "-- then load the nutrition data with:  python -m app.seed"]
+engine = create_mock_engine("postgresql+psycopg://", lambda s, *a, **k: out.append(str(s.compile(dialect=engine.dialect)).strip().replace("\t", "    ") + ";"))
+Base.metadata.create_all(engine, checkfirst=False)
+Path("database/schema.sql").write_text("\n\n".join(out) + "\n", encoding="utf-8")

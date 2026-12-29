@@ -1,0 +1,5 @@
+footer{border-top:1px solid var(--steel);color:var(--muted);padding:22px 24px;font-size:.96rem}
+footer div{max-width:1112px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:760px){
+  :host(.in) footer{padding-bottom:96px}
+}

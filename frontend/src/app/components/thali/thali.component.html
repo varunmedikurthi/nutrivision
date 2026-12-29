@@ -1,0 +1,9 @@
+<svg viewBox="0 0 440 440" role="img" [attr.aria-label]="label()">
+  <circle cx="220" cy="220" r="214" fill="#c9d4d8" /><circle cx="220" cy="220" r="204" fill="#e6edef" /><circle cx="220" cy="220" r="196" fill="none" stroke="#cfdadd" stroke-width="2" />
+  @for (b of bowls(); track b.key) {
+    <circle [attr.cx]="b.x" [attr.cy]="b.y" r="68" fill="#b4c2c7" /><circle [attr.cx]="b.x" [attr.cy]="b.y" r="62" fill="#f7fafb" />
+    <circle class="fill" [attr.cx]="b.x" [attr.cy]="b.y" r="0" [style.r.px]="b.r" [attr.fill]="b.color" />
+    <text class="lab" [attr.x]="b.x" [attr.y]="b.y - 6">{{ b.name }}</text><text class="val" [attr.x]="b.x" [attr.y]="b.y + 16">{{ b.text }}</text>
+  }
+  <text class="big" x="220" y="224">{{ total() }}</text><text class="lab" x="220" y="248">of {{ goal() }} kcal</text>
+</svg>

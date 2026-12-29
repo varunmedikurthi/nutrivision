@@ -1,0 +1,14 @@
+<main><div class="auth">
+  <h1>{{ isNew() ? 'Create an account' : 'Log in' }}</h1>
+  <form #f (submit)="submit($event, f)" novalidate>
+    @for (x of inputs(); track x.name) {
+      <div class="field"><label [for]="x.name">{{ x.label }}</label>
+        <input [id]="x.name" [name]="x.name" [type]="x.type" [attr.autocomplete]="x.auto" maxlength="190" [attr.aria-invalid]="errors()[x.name] ? true : null" [attr.aria-describedby]="x.name + '-err'">
+        @if (x.hint) { <span class="small muted">{{ x.hint }}</span> }
+        <span class="err" [id]="x.name + '-err'">{{ errors()[x.name] }}</span></div>
+    }
+    <p class="err" role="alert">{{ problem() }}</p>
+    <button class="btn" [disabled]="busy()">{{ isNew() ? 'Create account' : 'Log in' }}</button>
+  </form>
+  @if (isNew()) { <p>Already have an account? <a routerLink="/login">Log in</a></p> } @else { <p>New here? <a routerLink="/register">Create an account</a></p> }
+</div></main>

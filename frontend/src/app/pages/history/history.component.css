@@ -1,0 +1,5 @@
+.history .day{margin:30px 0 4px}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,180px)) 1fr;gap:14px;align-items:end;margin-bottom:8px}
+@media(max-width:900px){
+  .filters{grid-template-columns:1fr 1fr}
+}

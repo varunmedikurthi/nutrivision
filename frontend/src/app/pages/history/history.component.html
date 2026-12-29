@@ -1,0 +1,36 @@
+<main>
+  <div class="head"><h1>Meal history</h1><a class="btn line tight" href="/api/export.csv" download>Download as CSV</a></div>
+  <div class="filters">
+    <div class="field"><label for="from">From</label><input type="date" id="from" #a (change)="filter({ from: a.value })"></div>
+    <div class="field"><label for="to">To</label><input type="date" id="to" #b (change)="filter({ to: b.value })"></div>
+    <div class="field"><label for="type">Meal</label><select id="type" #t (change)="filter({ type: t.value })"><option value="">All meals</option>@for (m of mealTypes; track m) { <option [value]="m">{{ m | capital }}</option> }</select></div>
+    <p class="muted" role="status">@if (data()?.total; as n) { {{ n }} {{ n === 1 ? 'meal' : 'meals' }} }</p>
+  </div>
+  @if (data(); as d) {
+    <div class="history">
+      @for (g of byDay(); track g.date) {
+        <h2 class="day">{{ g.date | niceDate }}</h2>
+        @for (m of g.meals; track m.meal_id) {
+          <article class="panel" style="margin:14px 0">
+            <div class="meal" style="padding:0 0 14px">
+              @if (m.image) { <img class="thumb" [src]="m.image" alt="" loading="lazy" width="76" height="76"> } @else { <span class="thumb" aria-hidden="true">No photo</span> }
+              <div><h3>{{ m.type | capital }}</h3><div class="small muted num">{{ macros(m) }}</div></div><span class="kcal num">{{ m.totals.calories | whole }}<span> kcal</span></span></div>
+            <div class="scroll"><table><tbody>@for (i of m.items; track i.meal_item_id) {
+              <tr><td>{{ i.food.name }}<div class="small muted">{{ why(i) }}</div></td><td class="r">{{ i.weight | grams }}</td><td class="r">{{ i.nutrients.calories | whole }} kcal</td><td class="r"><button type="button" class="link" [attr.aria-label]="'Edit ' + i.food.name" (click)="edit(i)">Edit</button></td></tr>
+            }</tbody></table></div>
+            <button type="button" class="link bad" style="margin-top:10px" (click)="remove(m)">Delete meal</button>
+          </article>
+        }
+      } @empty { <div class="empty"><p>{{ filtered() ? 'No meals match these filters. Try a wider date range.' : 'You have not saved a meal yet.' }}</p><a class="btn tight" routerLink="/analyse">Analyse a meal</a></div> }
+    </div>
+    @if (d.pages > 1) { <div class="row" style="margin-top:24px"><button class="btn line tight" [disabled]="d.page <= 1" (click)="page.set(d.page - 1)">Newer</button><span>Page {{ d.page }} of {{ d.pages }}</span><button class="btn line tight" [disabled]="d.page >= d.pages" (click)="page.set(d.page + 1)">Older</button></div> }
+  }
+</main>
+@if (editing(); as i) {
+  <dialog appModal (closed)="editing.set(null)" aria-labelledby="et"><form class="stack" style="gap:16px" novalidate (submit)="save($event, i, w.valueAsNumber)">
+    <h2 id="et">Edit food</h2>
+    <div class="field"><span>Food (select to change)</span><button type="button" class="name" (click)="changeFood()">{{ newFood()?.name ?? i.food.name }}</button></div>
+    <div class="field"><label for="ew">Weight in grams</label><input id="ew" type="number" min="1" max="5000" step="any" [value]="i.weight" #w></div>
+    <p class="err" role="alert">{{ problem() }}</p>
+    <div class="row"><button class="btn">Save changes</button><button type="button" class="btn line" (click)="editing.set(null)">Cancel</button></div></form></dialog>
+}

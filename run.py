@@ -1,5 +1,6 @@
-"""Development server: python run.py   (production: waitress-serve --call run:create_app)"""
-from app import create_app
+"""Start NutriVision:  python run.py   then open http://127.0.0.1:8000"""
+import uvicorn
 
 if __name__ == "__main__":
-    create_app().run(host="127.0.0.1", port=5000, debug=False, threaded=True)
+    print("NutriVision is starting. Open http://127.0.0.1:8000 in your browser. Press Ctrl+C to stop.")
+    uvicorn.run("app.main:create_app", factory=True, host="127.0.0.1", port=8000)

@@ -43,8 +43,8 @@ class Detector:
                 self.stride = np.concatenate([np.full((len(x), 1), s, np.float32) for x, s in zip(g, (8, 16, 32))])
         return self.session
 
-    def propose(self, im, min_score=.18, limit=12):
-        """Boxes as fractions of the photo: [x1, y1, x2, y2], strongest first."""
+    def propose(self, im, min_score=.02, limit=60):
+        """(box, score) pairs, strongest first. Boxes are fractions of the photo: [x1, y1, x2, y2]."""
         if not self.load():
             return []
         r = min(SIDE / im.width, SIDE / im.height)
@@ -57,4 +57,4 @@ class Detector:
         keep = score >= min_score
         boxes, score = np.concatenate([xy - wh / 2, xy + wh / 2], 1)[keep] / r, score[keep]
         boxes = (boxes / ([im.width, im.height] * 2)).clip(0, 1)
-        return [boxes[i] for i in nms(boxes, score)][:limit]
+        return [(boxes[i], float(score[i])) for i in nms(boxes, score, .75)][:limit]

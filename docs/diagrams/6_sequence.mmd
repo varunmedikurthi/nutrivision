@@ -1,9 +1,9 @@
 sequenceDiagram
  actor U as User
- participant B as Browser
- participant F as Flask API
+ participant B as Angular
+ participant F as FastAPI
  participant M as AI models
- participant D as MySQL
+ participant D as PostgreSQL
  U->>B: Choose a photo
  B->>F: POST /api/analyze-food
  F->>F: Validate and re-encode

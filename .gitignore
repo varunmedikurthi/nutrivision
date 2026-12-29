@@ -1,9 +1,11 @@
-.env
 venv/
+.env
 __pycache__/
 *.pyc
 uploads/*
 !uploads/.gitkeep
 .pytest_cache/
 *.db
-instance/
+node_modules/
+frontend/.angular/
+frontend/dist/

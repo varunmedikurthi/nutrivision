@@ -1,66 +1,56 @@
-"""Fixtures. Set TEST_DATABASE_URL to run against MySQL; without it a temporary SQLite file is used."""
+"""Fixtures. Set TEST_DATABASE_URL to run against PostgreSQL; without it a temporary SQLite file is used."""
 import io
 import os
-import re
 import sys
 from pathlib import Path
 import pytest
-from flask import g
+from fastapi.testclient import TestClient
 from PIL import Image
+from sqlalchemy import event
+from sqlalchemy.orm import Session
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-os.environ.setdefault("SECRET_KEY", "test-only")
-os.environ.setdefault("DATABASE_URL", "sqlite://")
-from app import create_app  # noqa: E402
-from app.cli import seed_foods  # noqa: E402
-from app.extensions import db  # noqa: E402
+os.environ.setdefault("SECRET_KEY", "test-only-secret-key")
+from app.config import Settings  # noqa: E402
+from app.main import create_app  # noqa: E402
+from app.models import Base  # noqa: E402
+from app.seed import seed_foods  # noqa: E402
 
 
 @pytest.fixture
 def app(tmp_path):
-    a = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": os.getenv("TEST_DATABASE_URL", f"sqlite:///{tmp_path}/t.db"),
-                    "UPLOAD_FOLDER": str(tmp_path / "up"), "RATELIMIT_ENABLED": False})
-    with a.app_context():
-        db.drop_all()
-        db.create_all()
-        seed_foods()
-        yield a
-        db.session.remove()
-        db.drop_all()
+    url = os.getenv("TEST_DATABASE_URL", f"sqlite:///{tmp_path}/t.db")
+    a = create_app(Settings(database_url=url, upload_folder=str(tmp_path / "up"), rate_limits=False))
+    engine = a.state.engine
+    if url.startswith("sqlite"):
+        event.listen(engine, "connect", lambda c, _: c.execute("PRAGMA foreign_keys=ON"))
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+    with Session(engine) as s:
+        seed_foods(s)
+    yield a
+    Base.metadata.drop_all(engine)
+    engine.dispose()
+
+
+@pytest.fixture
+def db(app):
+    with Session(app.state.engine) as s:
+        yield s
 
 
 class Browser:
-    """A client that sends the CSRF token the way the pages do."""
+    """A client that returns the XSRF cookie in a header, the way Angular does."""
     def __init__(self, app):
-        self.c = app.test_client()
-        self.refresh()
-
-    @staticmethod
-    def fresh_context():
-        """The fixture keeps one app context open, so clear what a real request would start without."""
-        for k in list(g):
-            g.pop(k)
-        db.session.remove()
-
-    def get(self, path):
-        self.fresh_context()
-        return self.c.get(path)
-
-    def refresh(self):
-        html = self.get("/how-it-works").get_data(as_text=True)
-        self.h = {"X-CSRFToken": re.search(r'csrf-token" content="([^"]+)', html).group(1)}
+        self.c = TestClient(app, raise_server_exceptions=False)
+        self.c.get("/api/session")
 
     def call(self, method, path, **k):
-        self.fresh_context()
-        r = self.c.open("/api" + path, method=method, headers=self.h, **k)
-        db.session.remove()
-        if path in ("/register", "/login", "/logout"):
-            self.refresh()
-        return r
+        return self.c.request(method, "/api" + path, headers={"X-XSRF-TOKEN": self.c.cookies.get("XSRF-TOKEN", "")}, **k)
 
     def signup(self, email="asha@example.com", password="mango123"):
         r = self.call("POST", "/register", json={"name": "Asha", "email": email, "password": password})
-        assert r.status_code == 201, r.json
+        assert r.status_code == 201, r.text
         return self
 
 

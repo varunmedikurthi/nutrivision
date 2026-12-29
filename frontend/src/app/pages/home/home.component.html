@@ -1,0 +1,53 @@
+<section class="hero"><div class="hero-in">
+  <div>
+    <h1>Photograph your plate. See what is in it.</h1>
+    <p class="lead">NutriVision recognises {{ about.value()?.count ?? 174 }} foods, from idli and dal to pizza and ramen, then estimates calories, protein, carbohydrates, fat and fibre for each one.</p>
+    <div class="row"><a class="btn sun" routerLink="/register">Create an account</a><a class="btn line" routerLink="/login">Log in</a></div>
+  </div>
+  <div>
+    <div class="thali">
+      <svg viewBox="0 0 440 440" role="img" aria-label="A steel thali with rice, dal, palak paneer, raita and gulab jamun">
+        <circle cx="220" cy="220" r="214" fill="#b4c2c7" /><circle cx="220" cy="220" r="203" fill="#e6edef" /><circle cx="220" cy="220" r="194" fill="none" stroke="#cbd6da" stroke-width="2" />
+        @for (b of bowls; track b.key) {
+          <g class="dish" [class.on]="active() === b.key" (pointerenter)="active.set(b.key)" (pointerleave)="active.set('')">
+            <circle [attr.cx]="b.x" [attr.cy]="b.y" r="66" fill="#9fb0b6" /><circle [attr.cx]="b.x" [attr.cy]="b.y" r="60" fill="#d5dfe2" /><circle [attr.cx]="b.x" [attr.cy]="b.y" r="54" [attr.fill]="b.fill" />
+            @for (s of b.bits; track $index) {
+              @if (b.key === 'palak_paneer') { <rect x="-9" y="-9" width="18" height="18" rx="3" [attr.fill]="s.color" [attr.transform]="'translate(' + (b.x + s.x) + ' ' + (b.y + s.y) + ') rotate(' + s.turn + ')'" /> }
+              @else { <circle [attr.cx]="b.x + s.x" [attr.cy]="b.y + s.y" [attr.r]="s.r" [attr.fill]="s.color" /> }
+            }
+          </g>
+        }
+        <g class="dish" [class.on]="active() === 'white_rice'" (pointerenter)="active.set('white_rice')" (pointerleave)="active.set('')">
+          <circle cx="220" cy="220" r="66" fill="#fffdf5" stroke="#ebe4cf" stroke-width="2" />
+          @for (s of rice; track $index) { <ellipse rx="6" ry="2" [attr.fill]="s.color" [attr.transform]="'translate(' + (220 + s.x) + ' ' + (220 + s.y) + ') rotate(' + s.turn + ')'" /> }
+        </g>
+      </svg>
+    </div>
+    @if (about.value(); as a) {
+      <ul class="bill num">
+        @for (p of a.plate; track p.key) {
+          <li [class.on]="active() === p.key" (pointerenter)="active.set(p.key)" (pointerleave)="active.set('')"><span>{{ p.name }}</span><span>{{ p.grams }} g</span><span>{{ p.calories | whole }} kcal</span></li>
+        }
+        <li class="all"><span>An example thali</span><span></span><span>{{ total(a.plate) | whole }} kcal</span></li>
+      </ul>
+    }
+  </div>
+</div></section>
+<main>
+  <section>
+    <h2>From photo to food diary</h2>
+    <ol class="steps">
+      <li><h3>Take or upload a photo</h3><p>JPG or PNG, one dish or a full plate. A clear shot from above works best.</p></li>
+      <li><h3>Check what was found</h3><p>Each food shows how sure the model is. Rename a wrong one, box a missed one, or change the weight.</p></li>
+      <li><h3>Save the meal</h3><p>Your day fills up like a thali, with weekly charts for calories and each nutrient.</p></li>
+    </ol>
+  </section>
+  <section class="two">
+    <h2>What a photo cannot tell you</h2>
+    <div class="stack" style="gap:14px">
+      <p>An ordinary photo has no scale and hides depth, oil and ghee. So the app starts from a usual serving and says so. Mark something of known size, such as your plate, for a closer weight, or type the weight if you know it.</p>
+      @if (about.value()?.report; as r) { <p>On {{ r.test_images | whole }} photos it had never seen, the first guess was right {{ r.accuracy | percent1 }} of the time and the right food was in the first five {{ r.top5_accuracy | percent1 }} of the time.</p> }
+      <a routerLink="/how-it-works">See how it works and how it was tested</a>
+    </div>
+  </section>
+</main>
